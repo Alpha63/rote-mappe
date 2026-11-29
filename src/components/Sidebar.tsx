@@ -91,15 +91,16 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
 
   const steps = [
     { id: 1, title: t('sidebar.steps.step1.title'), description: t('sidebar.steps.step1.description') },
-    { id: 2, title: t('sidebar.steps.step2.title'), description: t('sidebar.steps.step2.description') },
-    { id: 3, title: t('sidebar.steps.step3.title'), description: t('sidebar.steps.step3.description') },
-    { id: 4, title: t('sidebar.steps.step4.title'), description: t('sidebar.steps.step4.description') },
-    { id: 5, title: t('sidebar.steps.step5.title'), description: t('sidebar.steps.step5.description') },
-    { id: 6, title: t('sidebar.steps.step6.title'), description: t('sidebar.steps.step6.description') },
-    { id: 7, title: t('sidebar.steps.step7.title'), description: t('sidebar.steps.step7.description') },
-    { id: 8, title: t('sidebar.steps.step8.title'), description: t('sidebar.steps.step8.description') },
-    { id: 9, title: t('sidebar.steps.step9.title'), description: t('sidebar.steps.step9.description') },
-    { id: 10, title: t('sidebar.steps.step10.title'), description: t('sidebar.steps.step10.description') }
+    { id: 2, title: t('sidebar.steps.lifeEvents.title'), description: t('sidebar.steps.lifeEvents.description') },
+    { id: 3, title: t('sidebar.steps.step2.title'), description: t('sidebar.steps.step2.description') },
+    { id: 4, title: t('sidebar.steps.step3.title'), description: t('sidebar.steps.step3.description') },
+    { id: 5, title: t('sidebar.steps.step4.title'), description: t('sidebar.steps.step4.description') },
+    { id: 6, title: t('sidebar.steps.step5.title'), description: t('sidebar.steps.step5.description') },
+    { id: 7, title: t('sidebar.steps.step6.title'), description: t('sidebar.steps.step6.description') },
+    { id: 8, title: t('sidebar.steps.step7.title'), description: t('sidebar.steps.step7.description') },
+    { id: 9, title: t('sidebar.steps.step8.title'), description: t('sidebar.steps.step8.description') },
+    { id: 10, title: t('sidebar.steps.step9.title'), description: t('sidebar.steps.step9.description') },
+    { id: 11, title: t('sidebar.steps.step10.title'), description: t('sidebar.steps.step10.description') }
   ];
 
   return (

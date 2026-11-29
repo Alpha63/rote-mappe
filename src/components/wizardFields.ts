@@ -7,21 +7,22 @@ export const fieldsForStep: Record<number, string[]> = {
     'taxId', 'socialSecurityNumber', 'employment', 'contacts',
     'doNotNotifyContacts', 'documentTitle'
   ],
-  2: ['medicalData', 'medicalNotes', 'organDonorDocument'],
-  3: ['bankAccounts', 'financeNotes', 'otherAssets', 'realEstates', 'vehicles', 'automotiveClubs'],
-  4: ['contracts', 'subscriptions', 'serviceProviders', 'meterNumbers', 'contractNotes'],
-  5: ['digitalIdentities', 'devicePINs', 'digitalLegacySocialMedia', 'digitalLegacyCloud'],
-  6: [
+  2: ['lifeEvents'],
+  3: ['medicalData', 'medicalNotes', 'organDonorDocument'],
+  4: ['bankAccounts', 'financeNotes', 'otherAssets', 'realEstates', 'vehicles', 'automotiveClubs'],
+  5: ['contracts', 'subscriptions', 'serviceProviders', 'meterNumbers', 'contractNotes'],
+  6: ['digitalIdentities', 'devicePINs', 'digitalLegacySocialMedia', 'digitalLegacyCloud'],
+  7: [
     'idCard', 'passport', 'driversLicense', 'birthCertificate',
     'marriageCertificate', 'divorceCertificate', 'certificates',
     'otherDocuments', 'documentNotes'
   ],
-  7: [
+  8: [
     'testamentLocation', 'testamentDocument', 'patientenverfuegung',
     'vorsorgevollmacht', 'betreuungsverfuegung', 'bestattungsverfuegung',
     'customPowersOfAttorney', 'poaNotes'
   ],
-  8: ['keys', 'pets', 'generalNotes'],
-  9: ['customChapters'],
-  10: [],
+  9: ['keys', 'pets', 'generalNotes'],
+  10: ['customChapters'],
+  11: [],
 };

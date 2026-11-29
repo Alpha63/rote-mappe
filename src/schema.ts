@@ -93,6 +93,26 @@ const customChapterSchema = z.object({
   content: z.string(),
 });
 
+const lifeEventSchema = z.object({
+  id: z.string().max(100),
+  category: z.enum(['family', 'education', 'career', 'residence']),
+  type: z.enum([
+    'birth', 'marriage', 'divorce', 'childBirth', 'childDeath', 'spouseDeath',
+    'otherFamily', 'school', 'study', 'career', 'residence',
+  ]),
+  fromDate: z.string().max(10).regex(/^(?:|\d{4}-\d{2}-\d{2})$/),
+  toDate: z.string().max(10).regex(/^(?:|\d{4}-\d{2}-\d{2})$/),
+  institution: z.string().max(300),
+  title: z.string().max(300),
+  personName: z.string().max(300),
+  street: z.string().max(300),
+  houseNumber: z.string().max(50),
+  zipCode: z.string().max(30),
+  city: z.string().max(200),
+  country: z.string().max(100),
+  notes: z.string().max(1000),
+});
+
 const vehicleSchema = z.object({
   id: z.string(),
   type: z.string(),
@@ -217,6 +237,7 @@ export const formSchema = z.object({
   poaNotes: z.string().optional(),
   contractNotes: z.string().optional(),
   customChapters: z.array(customChapterSchema),
+  lifeEvents: z.array(lifeEventSchema).max(200),
 
   vehicles: z.array(vehicleSchema),
   automotiveClubs: z.string().optional(),

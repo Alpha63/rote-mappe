@@ -14,6 +14,10 @@ describe('backup format compatibility', () => {
     expect(migrateData({ ...initialFormData, lastName: 'Musterfrau' }).lastName).toBe('Musterfrau');
   });
 
+  it('defaults the life history for backups created before that section existed', () => {
+    expect(migrateData({ firstName: 'Erika' }).lifeEvents).toEqual([]);
+  });
+
   it('rejects a future backup version explicitly', () => {
     expect(() => migrateData({
       formatVersion: 999,

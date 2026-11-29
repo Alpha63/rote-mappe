@@ -9,6 +9,7 @@ export const de = {
         title: "Notfallakte",
         steps: {
           step1: { title: "Basis & Kontakte", description: "Persönliches & Angehörige" },
+          lifeEvents: { title: "Lebenslauf", description: "Lebensereignisse & Stationen" },
           step2: { title: "Medizinische Daten", description: "Ärzte & Vorerkrankungen" },
           step3: { title: "Finanzen", description: "Bankkonten & Depots" },
           step4: { title: "Verträge", description: "Policen & Miete" },
@@ -105,6 +106,50 @@ export const de = {
         removeLink: "Entfernen"
       },
       wizardSteps: {
+        lifeEvents: {
+          title: "Lebenslauf & wichtige Lebensereignisse",
+          desc: "Erfassen Sie Bildungs- und Berufswege, Wohnorte und weitere Stationen. Ereignisse aus den Basisdaten werden automatisch ergänzt.",
+          profileTitle: "Aus Basis & Kontakten übernommen",
+          profileDesc: "Geburt, Hochzeit, Scheidung und Geburten Ihrer Kinder werden hier automatisch angezeigt und im PDF chronologisch eingeordnet.",
+          familyHint: "Geburt, Hochzeit, Scheidung und Kindergeburten stammen aus Basis & Kontakte. Ergänzen Sie hier Todesfälle und weitere familiäre Ereignisse.",
+          entryTitle: "Lebensereignis {{number}}",
+          removeEvent: "Lebensereignis {{number}} entfernen",
+          noDate: "Kein Datum",
+          eventType: "Ereignis",
+          fromDate: "Von / am",
+          toDate: "Bis",
+          institution: "Name der Schule / Hochschule",
+          employer: "Arbeitgeber / Unternehmen",
+          personName: "Name der Person",
+          jobTitle: "Berufsbezeichnung / Position",
+          qualification: "Abschluss / Studiengang",
+          addressTitle: "Adresse / Ort",
+          street: "Straße",
+          houseNumber: "Hausnr.",
+          zipCode: "PLZ",
+          city: "Ort",
+          country: "Land",
+          notes: "Weitere Angaben",
+          types: {
+            birth: "Geburt",
+            marriage: "Hochzeit",
+            divorce: "Scheidung",
+            childBirth: "Geburt eines Kindes",
+            childDeath: "Tod eines Kindes",
+            spouseDeath: "Tod der Ehepartnerin / des Ehepartners",
+            otherFamily: "Weiteres Familienereignis",
+            school: "Schulischer Lebenslauf",
+            study: "Studium / akademischer Lebenslauf",
+            career: "Beruflicher Lebenslauf",
+            residence: "Wohnort"
+          },
+          groups: {
+            family: { title: "Persönliches & Familie", add: "Familiäres Ereignis hinzufügen" },
+            education: { title: "Schulischer & akademischer Lebenslauf", add: "Schul- oder Studienzeit hinzufügen" },
+            career: { title: "Beruflicher Lebenslauf", add: "Berufliche Station hinzufügen" },
+            residence: { title: "Wohnorte", add: "Wohnort hinzufügen" }
+          }
+        },
         step1: {
           title: "Basisdaten & Kontakte",
           desc: "Persönliche Angaben und wichtige Kontaktpersonen.",
@@ -364,6 +409,30 @@ export const de = {
         }
       },
       pdf: {
+        lifeEvents: {
+          coverTitle: "LEBENSLAUF & LEBENSEREIGNISSE",
+          coverDesc: "Chronologische Übersicht wichtiger persönlicher,\nberuflicher und familiärer Lebensstationen.",
+          headers: ["Zeitraum", "Ereignis", "Weitere Angaben"],
+          groups: {
+            family: "Persönliches & Familie",
+            education: "Schulischer & akademischer Lebenslauf",
+            career: "Beruflicher Lebenslauf",
+            residence: "Wohnorte"
+          },
+          types: {
+            birth: "Geburt",
+            marriage: "Hochzeit",
+            divorce: "Scheidung",
+            childBirth: "Geburt eines Kindes",
+            childDeath: "Tod eines Kindes",
+            spouseDeath: "Tod der Ehepartnerin / des Ehepartners",
+            otherFamily: "Weiteres Familienereignis",
+            school: "Schulischer Lebenslauf",
+            study: "Studium / akademischer Lebenslauf",
+            career: "Beruflicher Lebenslauf",
+            residence: "Wohnort"
+          }
+        },
         baseSection: {
           coverTitle: "BASISDATEN & KONTAKTE",
           coverDesc: "Persönliche Angaben, Adressdaten und wichtige\nKontaktpersonen für den Notfall.",

@@ -5,6 +5,7 @@ import { PdfBuilder } from './pdf/PdfBuilder';
 import { addCoverPage } from './pdf/coverPage';
 import { createTocPlaceholder, fillToc } from './pdf/tocPage';
 import { addBaseSection } from './pdf/baseSection';
+import { addLifeEventsSection } from './pdf/lifeEventsSection';
 import { addMedicalSection } from './pdf/medicalSection';
 import { addFinanceSection } from './pdf/financeSection';
 import { addContractsSection } from './pdf/contractsSection';
@@ -42,6 +43,7 @@ export async function generatePDFBlob(data: FormData, templateName: string = 'de
   // --- SECTIONS ---
   addEmergencyChecklistSection(builder);
   addBaseSection(builder);
+  addLifeEventsSection(builder);
   await addMedicalSection(builder);
   await addFinanceSection(builder);
   addContractsSection(builder);

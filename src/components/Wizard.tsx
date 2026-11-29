@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, AlertTriangle, Menu, ShieldCheck, Loader2 } from
 import { FormProvider, useFormContext } from '../FormContext';
 import { useTranslation } from 'react-i18next';
 const Step1Basisdaten = lazy(() => import('./steps/Step1Basisdaten').then(m => ({ default: m.Step1Basisdaten })));
+const StepLebenslauf = lazy(() => import('./steps/StepLebenslauf').then(m => ({ default: m.StepLebenslauf })));
 const Step2MedizinischeDaten = lazy(() => import('./steps/Step2MedizinischeDaten').then(m => ({ default: m.Step2MedizinischeDaten })));
 const Step3Finanzen = lazy(() => import('./steps/Step3Finanzen').then(m => ({ default: m.Step3Finanzen })));
 const Step4Vertraege = lazy(() => import('./steps/Step4Vertraege').then(m => ({ default: m.Step4Vertraege })));
@@ -102,15 +103,16 @@ function WizardContent() {
   const renderStep = () => {
     switch (step) {
       case 1: return <Step1Basisdaten />;
-      case 2: return <Step2MedizinischeDaten />;
-      case 3: return <Step3Finanzen />;
-      case 4: return <Step4Vertraege />;
-      case 5: return <Step5DigitaleIdentitaet />;
-      case 6: return <Step6Dokumente />;
-      case 7: return <Step7Vollmachten />;
-      case 8: return <Step8Hinweise />;
-      case 9: return <Step9EigeneKapitel />;
-      case 10: return <Step10Abschluss />;
+      case 2: return <StepLebenslauf />;
+      case 3: return <Step2MedizinischeDaten />;
+      case 4: return <Step3Finanzen />;
+      case 5: return <Step4Vertraege />;
+      case 6: return <Step5DigitaleIdentitaet />;
+      case 7: return <Step6Dokumente />;
+      case 8: return <Step7Vollmachten />;
+      case 9: return <Step8Hinweise />;
+      case 10: return <Step9EigeneKapitel />;
+      case 11: return <Step10Abschluss />;
       default: return null;
     }
   };
@@ -151,7 +153,7 @@ function WizardContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              handleNextClick(Math.min(10, step + 1));
+              handleNextClick(Math.min(11, step + 1));
             }}
             noValidate
             className="wizard-step-container"
@@ -202,10 +204,10 @@ function WizardContent() {
                   {t('wizard.back')}
                 </button>
 
-                {step < 10 ? (
+                {step < 11 ? (
                   <button
                     type="button"
-                    onClick={() => handleNextClick(Math.min(10, step + 1))}
+                    onClick={() => handleNextClick(Math.min(11, step + 1))}
                     className="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-600/10 dark:shadow-none cursor-pointer"
                   >
                     {t('wizard.next')}

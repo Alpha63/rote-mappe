@@ -94,6 +94,37 @@ export interface CustomChapter {
   content: string;
 }
 
+export type LifeEventCategory = 'family' | 'education' | 'career' | 'residence';
+export type LifeEventType =
+  | 'birth'
+  | 'marriage'
+  | 'divorce'
+  | 'childBirth'
+  | 'childDeath'
+  | 'spouseDeath'
+  | 'otherFamily'
+  | 'school'
+  | 'study'
+  | 'career'
+  | 'residence';
+
+export interface LifeEvent {
+  id: string;
+  category: LifeEventCategory;
+  type: LifeEventType;
+  fromDate: string;
+  toDate: string;
+  institution: string;
+  title: string;
+  personName: string;
+  street: string;
+  houseNumber: string;
+  zipCode: string;
+  city: string;
+  country: string;
+  notes: string;
+}
+
 export interface Vehicle {
   id: string;
   type: string;
@@ -217,6 +248,7 @@ export interface FormData {
   documentNotes?: string;
   poaNotes?: string;
   customChapters: CustomChapter[];
+  lifeEvents: LifeEvent[];
 
   // Neu
   vehicles: Vehicle[];
@@ -301,6 +333,7 @@ export const initialFormData: FormData = {
   poaNotes: '',
   contractNotes: '',
   customChapters: [],
+  lifeEvents: [],
   vehicles: [],
   automotiveClubs: '',
   pets: [],

@@ -9,6 +9,7 @@ export const en = {
         title: "Emergency Dossier",
         steps: {
           step1: { title: "Basics & Contacts", description: "Personal & Relatives" },
+          lifeEvents: { title: "Life history", description: "Life events & milestones" },
           step2: { title: "Medical Data", description: "Doctors & Conditions" },
           step3: { title: "Finances", description: "Bank Accounts & Portfolios" },
           step4: { title: "Contracts", description: "Policies & Rent" },
@@ -105,6 +106,50 @@ export const en = {
         removeLink: "Remove"
       },
       wizardSteps: {
+        lifeEvents: {
+          title: "Life History & Important Events",
+          desc: "Record education, work history, residences and other milestones. Events from your basic details are added automatically.",
+          profileTitle: "Added from Basics & Contacts",
+          profileDesc: "Your birth, marriage, divorce and your children's births are shown here and automatically included in the PDF timeline.",
+          familyHint: "Birth, marriage, divorce and children's births come from Basics & Contacts. Add deaths and other family events here.",
+          entryTitle: "Life event {{number}}",
+          removeEvent: "Remove life event {{number}}",
+          noDate: "No date",
+          eventType: "Event",
+          fromDate: "From / on",
+          toDate: "To",
+          institution: "School / university name",
+          employer: "Employer / company",
+          personName: "Person's name",
+          jobTitle: "Job title / position",
+          qualification: "Degree / program",
+          addressTitle: "Address / location",
+          street: "Street",
+          houseNumber: "House number",
+          zipCode: "ZIP code",
+          city: "City",
+          country: "Country",
+          notes: "Additional details",
+          types: {
+            birth: "Birth",
+            marriage: "Marriage",
+            divorce: "Divorce",
+            childBirth: "Birth of a child",
+            childDeath: "Death of a child",
+            spouseDeath: "Death of spouse",
+            otherFamily: "Other family event",
+            school: "School education",
+            study: "University / academic education",
+            career: "Employment",
+            residence: "Residence"
+          },
+          groups: {
+            family: { title: "Personal & Family", add: "Add family event" },
+            education: { title: "School & Academic History", add: "Add school or study period" },
+            career: { title: "Career History", add: "Add career entry" },
+            residence: { title: "Residences", add: "Add residence" }
+          }
+        },
         step1: {
           title: "Basic Data & Contacts",
           desc: "Personal information and important contact persons.",
@@ -364,6 +409,30 @@ export const en = {
         }
       },
       pdf: {
+        lifeEvents: {
+          coverTitle: "LIFE HISTORY & EVENTS",
+          coverDesc: "Chronological overview of important personal,\nprofessional and family milestones.",
+          headers: ["Period", "Event", "Additional details"],
+          groups: {
+            family: "Personal & Family",
+            education: "School & Academic History",
+            career: "Career History",
+            residence: "Residences"
+          },
+          types: {
+            birth: "Birth",
+            marriage: "Marriage",
+            divorce: "Divorce",
+            childBirth: "Birth of a child",
+            childDeath: "Death of a child",
+            spouseDeath: "Death of spouse",
+            otherFamily: "Other family event",
+            school: "School education",
+            study: "University / academic education",
+            career: "Employment",
+            residence: "Residence"
+          }
+        },
         baseSection: {
           coverTitle: "BASICS & CONTACTS",
           coverDesc: "Personal information, address details and important\ncontact persons for emergencies.",

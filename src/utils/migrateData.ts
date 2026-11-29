@@ -5,6 +5,7 @@ export function migrateData(parsed: unknown): FormData {
   const unwrapped = unwrapBackupData(parsed);
   const source = unwrapped as Partial<FormData> & Record<string, unknown>;
   const merged = { ...initialFormData, ...source };
+  merged.lifeEvents = Array.isArray(source.lifeEvents) ? source.lifeEvents as FormData['lifeEvents'] : [];
 
   if (source.employmentStatus !== undefined && !source.employment) {
     merged.employment = {
