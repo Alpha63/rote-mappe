@@ -68,6 +68,10 @@ Um die Anwendung schnell und unverbindlich zu testen, liegt dem Projekt die Date
 - **💾 Lokales Backup & Restore:** Exportieren Sie Ihre eingegebenen Daten zusammen mit dem PDF als verschlüsseltes ZIP-Archiv. Die enthaltene `.json`-Backupdatei können Sie jederzeit wieder in die App laden, um Ihre Notfallakte in der Zukunft einfach zu aktualisieren.
 - **🔄 Session-Schutz:** Automatischer Schutz vor Datenverlust beim versehentlichen Neuladen der Seite durch Zwischenspeicherung im temporären `sessionStorage` des Browsers. Nach dem Schließen des Tabs sind alle Daten unwiderruflich gelöscht.
 
+## Mögliche Weiterentwicklung
+
+Eine priorisierte Sammlung möglicher Verbesserungen steht in [`ROADMAP.md`](ROADMAP.md).
+
 ## 🔒 Datenschutz & Sicherheit
 
 Der Schutz Ihrer hochsensiblen Daten steht bei diesem Projekt an oberster Stelle. 

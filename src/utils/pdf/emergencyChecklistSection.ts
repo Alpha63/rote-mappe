@@ -3,8 +3,8 @@ import { PdfBuilder } from './PdfBuilder';
 
 export const addEmergencyChecklistSection = (builder: PdfBuilder) => {
   builder.addChapterCover(
-    i18n.t('wizardSteps.step8.checklistTitle', { defaultValue: 'Checkliste: Die ersten 24 Stunden' }),
-    i18n.t('wizardSteps.step8.checklistDesc', { defaultValue: 'Wichtige Schritte und Sofortmaßnahmen im Not- oder Todesfall.' })
+    i18n.t('wizardSteps.step8.checklistTitle'),
+    i18n.t('wizardSteps.step8.checklistDesc')
   );
 
   builder.drawLineText(i18n.t('pdf.emergencyChecklist.firstDayTitle'), true, 16);

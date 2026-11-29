@@ -1,6 +1,6 @@
 import i18n from '../../i18n';
 import { PdfBuilder } from './PdfBuilder';
-import { formatDate } from './helpers';
+import { formatDate, splitTextToLines } from './helpers';
 
 export const addMedicalSection = async (builder: PdfBuilder) => {
   builder.addChapterCover(
@@ -37,7 +37,7 @@ export const addMedicalSection = async (builder: PdfBuilder) => {
   }
   
   if (builder.data.medicalNotes) {
-    builder.addNotesPage(builder.data.medicalNotes, 'Medizinische Daten');
+    builder.addNotesPage(builder.data.medicalNotes, i18n.t('pdf.medicalSection.coverTitle'));
   }
 
   if (builder.data.medicalData?.organDonor === true && builder.data.organDonorDocument) {
@@ -56,14 +56,17 @@ export const addMedicalSection = async (builder: PdfBuilder) => {
 
     const fullNameDonor = `${builder.data.firstName || ''} ${builder.data.middleName ? builder.data.middleName + ' ' : ''}${builder.data.lastName || ''}`.trim();
     const bodyText = i18n.t('pdf.medicalSection.contradictionBody', { name: fullNameDonor, date: formatDate(builder.data.birthDate || '') });
-
-    contradictionPage.drawText(bodyText, {
-      x: 50,
-      y: contradictionTextY - 60,
-      size: 12,
-      font: builder.fontRegular,
-      color: builder.config.colors.text,
-      lineHeight: 18
+    const bodyLines = bodyText.split('\n').flatMap(line =>
+      line ? splitTextToLines(line, builder.PAGE_WIDTH - 100, builder.fontRegular, 12) : ['']
+    );
+    bodyLines.forEach((line, index) => {
+      contradictionPage.drawText(line, {
+        x: 50,
+        y: contradictionTextY - 60 - index * 18,
+        size: 12,
+        font: builder.fontRegular,
+        color: builder.config.colors.text
+      });
     });
 
     contradictionPage.drawLine({

@@ -129,6 +129,6 @@ export const addFinanceSection = async (builder: PdfBuilder) => {
   }
 
   if (builder.data.financeNotes) {
-    builder.addNotesPage(builder.data.financeNotes, 'Finanzen');
+    builder.addNotesPage(builder.data.financeNotes, i18n.t('pdf.financeSection.coverTitle'));
   }
 };

@@ -116,13 +116,20 @@ export const addCoverPage = (builder: PdfBuilder) => {
       color: builder.config.colors.text,
     });
   
-    coverPage.drawText(i18n.t('pdf.coverPage.confidentialDescription'), {
-      x: 50,
-      y: builder.PAGE_HEIGHT - 380,
-      size: 12,
-      font: builder.fontRegular,
-      color: builder.config.colors.lightText,
-      lineHeight: 18,
+    const confidentialLines = splitTextToLines(
+      i18n.t('pdf.coverPage.confidentialDescription'),
+      builder.PAGE_WIDTH - 100,
+      builder.fontRegular,
+      12
+    );
+    confidentialLines.forEach((line, index) => {
+      coverPage.drawText(line, {
+        x: 50,
+        y: builder.PAGE_HEIGHT - 380 - index * 18,
+        size: 12,
+        font: builder.fontRegular,
+        color: builder.config.colors.lightText,
+      });
     });
   }
 

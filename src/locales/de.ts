@@ -35,6 +35,17 @@ export const de = {
           quota: "Der lokale Speicher ist voll.",
           clear: "Die lokale Sitzung konnte nicht gelöscht werden."
         },
+        backup: {
+          enterPassword: "Bitte vergib ein Passwort.",
+          passwordMismatch: "Die Passwörter stimmen nicht überein.",
+          error: "Fehler bei der Erstellung der ZIP-Datei.",
+          modalTitle: "Backup-Sicherheit",
+          requireEncryption: "Bitte vergib ein Passwort, um dein Backup (die JSON-Datei) zu verschlüsseln. Dies wird dringend empfohlen.",
+          noPassword: "Ohne Passwort fortfahren (unsicher)",
+          enterPasswordLabel: "Passwort",
+          confirmPasswordLabel: "Passwort wiederholen",
+          startDownload: "Download starten"
+        },
         reset: {
           button: "Lokale Sitzung zurücksetzen",
           title: "Lokale Sitzung zurücksetzen?",
@@ -55,8 +66,19 @@ export const de = {
         installApp: "Als lokale App installieren",
         note: "Hinweis: Dies ist eine Vorlage zur Orientierung und ersetzt keine anwaltliche Beratung.",
         backupError: "Fehler beim Lesen der Backup-Datei. Stellen Sie sicher, dass es sich um eine gültige Notfallakte-JSON handelt.",
+        backupTooLarge: "Die Backup-Datei ist zu groß.",
+        backupNotFound: "Kein Backup in der ZIP-Datei gefunden.",
+        zipTooManyFiles: "Das ZIP-Archiv enthält zu viele Dateien.",
+        zipReadError: "Fehler beim Lesen der ZIP-Datei.",
+        readError: "Fehler beim Lesen des Backups.",
+        loadError: "Fehler beim Laden des Backups. Bitte prüfe das Passwort und die Datei.",
+        enterPassword: "Bitte gib das Passwort ein.",
         unsupportedBackup: "Diese Backup-Version wird von dieser App nicht unterstützt.",
-        storageError: "Das Backup ist gültig, konnte aber nicht lokal gespeichert werden."
+        storageError: "Das Backup ist gültig, konnte aber nicht lokal gespeichert werden.",
+        decryptTitle: "Backup entschlüsseln",
+        enterPasswordDesc: "Dieses Backup ist verschlüsselt. Bitte gib das Passwort ein, um die Daten zu laden.",
+        passwordLabel: "Passwort",
+        decryptBtn: "Entschlüsseln"
       },
       step10: {
         previewError: "Die PDF-Vorschau konnte nicht erstellt werden."
@@ -296,6 +318,8 @@ export const de = {
         },
         step8: {
           title: "Allgemeine Hinweise & Schlüssel",
+          checklistTitle: "Checkliste: Die ersten 24 Stunden",
+          checklistDesc: "Wichtige Schritte und Sofortmaßnahmen im Not- oder Todesfall.",
           keysTitle: "Schlüsselverzeichnis & Ersatzschlüssel",
           keyName: "Schlüsselname",
           keyPurpose: "Einsatzzweck",
@@ -383,6 +407,8 @@ export const de = {
           legalNotice: "Rechtlicher Hinweis: Die in diesem Dokument enthaltenen Informationen und Anlagen stellen keine\nrechtsverbindliche Beratung dar. Die Formulare, insbesondere Vollmachten und Patientenverfügungen,\nsind Muster und können im Einzelfall eine anwaltliche oder notarielle Prüfung nicht ersetzen."
         },
         customSection: {
+          defaultTitle: "WEITERES KAPITEL",
+          defaultDesc: "Benutzerdefiniertes Kapitel mit eigenen Informationen.",
           notesTitle: "Weitere Hinweise, Anweisungen & Worte zu diesem Kapitel"
         },
         digitalSection: {
@@ -406,17 +432,6 @@ export const de = {
           certPrefix: "Zeugnis: ",
           withoutTitle: "Ohne Titel",
           notesTitle: "Persönliche Dokumente"
-        },
-        financeSection: {
-          coverTitle: "FINANZEN & VERMÖGENSWERTE",
-          coverDesc: "Übersicht über Bankkonten, Depots, Immobilien und\nweitere Vermögenswerte.",
-          warning: "WICHTIG: Bankinterne Vollmachten müssen im Original vorliegen!",
-          accounts: "Bankkonten & Depots:",
-          accountHeaders: ["Bank / Depot", "Inhaber", "IBAN / Kontonr.", "BIC"],
-          assets: "Weitere Vermögenswerte (Gold, Krypto, etc.):",
-          assetHeaders: ["Art des Vermögens", "Details & Aufbewahrungsort"],
-          realEstate: "Immobilien:",
-          realEstateHeaders: ["Immobilienart", "Land", "Adresse / Lage"]
         },
         helpers: {
           attachment: "Anhang: ",
@@ -450,6 +465,17 @@ export const de = {
           contradictionBody: "Ich, {{name}}, geboren am {{date}},\nwiderspreche hiermit ausdrücklich einer Entnahme meiner Organe\nund Gewebe nach meinem Tod.\n\nDieser Widerspruch ist bindend und darf nicht von Angehörigen\noder Dritten übergangen werden.",
           locationDate: "Ort, Datum",
           signature: "Unterschrift"
+        },
+        financeSection: {
+          coverTitle: "FINANZEN & VERMÖGENSWERTE",
+          coverDesc: "Übersicht über Bankkonten, Depots, Immobilien und\nweitere Vermögenswerte.",
+          warning: "WICHTIG: Bankinterne Vollmachten müssen im Original vorliegen!",
+          accounts: "Bankkonten & Depots:",
+          accountHeaders: ["Bank / Depot", "Inhaber", "IBAN / Kontonr.", "BIC"],
+          assets: "Weitere Vermögenswerte (Gold, Krypto, etc.):",
+          assetHeaders: ["Art des Vermögens", "Details & Aufbewahrungsort"],
+          realEstate: "Immobilien:",
+          realEstateHeaders: ["Immobilienart", "Land", "Adresse / Lage"]
         },
         poaSection: {
           coverTitle: "VOLLMACHTEN & VERFÜGUNGEN",

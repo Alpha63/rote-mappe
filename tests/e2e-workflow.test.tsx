@@ -119,7 +119,7 @@ describe('E2E Workflow — Encrypted Backup Import on Welcome Screen', () => {
 
     // Password modal should appear
     await waitFor(() => {
-      expect(screen.getByText(/backup entschlüsseln|decrypt/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /backup entschlüsseln|decrypt/i })).toBeInTheDocument();
     });
 
     // Enter password
@@ -156,14 +156,14 @@ describe('E2E Workflow — Encrypted Backup Import on Welcome Screen', () => {
     await user.upload(fileInput, encFile);
 
     await waitFor(() => {
-      expect(screen.getByText(/backup entschlüsseln|decrypt/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /backup entschlüsseln|decrypt/i })).toBeInTheDocument();
     });
 
     // Click decrypt without entering password
     const decryptBtn = screen.getByRole('button', { name: /entschlüsseln|decrypt/i });
     await user.click(decryptBtn);
 
-    expect(screen.getAllByText(/bitte gib das passwort ein|enter password/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/bitte gib das passwort ein|please enter.*password/i).length).toBeGreaterThan(0);
     expect(mockOnStart).not.toHaveBeenCalled();
   });
 });

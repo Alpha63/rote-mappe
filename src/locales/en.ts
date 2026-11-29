@@ -35,6 +35,17 @@ export const en = {
           quota: "Local storage is full.",
           clear: "The local session could not be deleted."
         },
+        backup: {
+          enterPassword: "Please choose a password.",
+          passwordMismatch: "The passwords do not match.",
+          error: "The ZIP file could not be created.",
+          modalTitle: "Backup security",
+          requireEncryption: "Please choose a password to encrypt your backup (the JSON file). This is strongly recommended.",
+          noPassword: "Continue without a password (unsafe)",
+          enterPasswordLabel: "Password",
+          confirmPasswordLabel: "Confirm password",
+          startDownload: "Start download"
+        },
         reset: {
           button: "Reset local session",
           title: "Reset local session?",
@@ -55,8 +66,19 @@ export const en = {
         installApp: "Install as local app",
         note: "Note: This is a template for orientation and does not replace legal advice.",
         backupError: "Error reading the backup file. Please ensure it is a valid Emergency Dossier JSON.",
+        backupTooLarge: "The backup file is too large.",
+        backupNotFound: "No backup was found in the ZIP file.",
+        zipTooManyFiles: "The ZIP archive contains too many files.",
+        zipReadError: "The ZIP file could not be read.",
+        readError: "The backup file could not be read.",
+        loadError: "The backup could not be loaded. Please check the password and file.",
+        enterPassword: "Please enter the password.",
         unsupportedBackup: "This backup version is not supported by this app.",
-        storageError: "The backup is valid but could not be saved locally."
+        storageError: "The backup is valid but could not be saved locally.",
+        decryptTitle: "Decrypt backup",
+        enterPasswordDesc: "This backup is encrypted. Enter its password to load the data.",
+        passwordLabel: "Password",
+        decryptBtn: "Decrypt"
       },
       step10: {
         previewError: "The PDF preview could not be generated."
@@ -296,6 +318,8 @@ export const en = {
         },
         step8: {
           title: "General Notes & Keys",
+          checklistTitle: "Checklist: The first 24 hours",
+          checklistDesc: "Important steps and immediate actions in the event of an emergency or death.",
           keysTitle: "Key Directory & Spare Keys",
           keyName: "Key Name",
           keyPurpose: "Purpose",
@@ -383,6 +407,8 @@ export const en = {
           legalNotice: "Legal Notice: The information and attachments contained in this document do not constitute\nlegally binding advice. The forms, in particular powers of attorney and living wills,\nare templates and cannot replace a review by a lawyer or notary in individual cases."
         },
         customSection: {
+          defaultTitle: "ADDITIONAL CHAPTER",
+          defaultDesc: "Custom chapter with your own information.",
           notesTitle: "Further notes, instructions & words regarding this chapter"
         },
         digitalSection: {

@@ -58,11 +58,11 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
     let finalPwd = undefined;
     if (!noPassword) {
       if (!pwd1) {
-        setError(t('sidebar.backup.enterPassword', { defaultValue: 'Bitte vergib ein Passwort.' }));
+        setError(t('sidebar.backup.enterPassword'));
         return;
       }
       if (pwd1 !== pwd2) {
-        setError(t('sidebar.backup.passwordMismatch', { defaultValue: 'Die Passwörter stimmen nicht überein.' }));
+        setError(t('sidebar.backup.passwordMismatch'));
         return;
       }
       finalPwd = pwd1;
@@ -139,7 +139,7 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
             </button>
             {downloadError && (
               <p role="alert" className="text-center text-red-600 dark:text-red-400">
-                {t('sidebar.backup.error', { defaultValue: 'Fehler bei der Erstellung der ZIP-Datei.' })}
+                {t('sidebar.backup.error')}
               </p>
             )}
           </div>
@@ -275,9 +275,9 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
               <div className="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center mb-6">
                 <Lock size={32} />
               </div>
-              <h3 id="sidebar-backup-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-3">{t('sidebar.backup.modalTitle', { defaultValue: 'Backup Sicherheit' })}</h3>
+              <h3 id="sidebar-backup-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-3">{t('sidebar.backup.modalTitle')}</h3>
               <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                {t('sidebar.backup.requireEncryption', { defaultValue: 'Bitte vergib ein Passwort, um dein Backup (die JSON-Datei) zu verschlüsseln. Dies wird dringend empfohlen.' })}
+                {t('sidebar.backup.requireEncryption')}
               </p>
 
               <div className="flex flex-col w-full gap-4">
@@ -296,18 +296,18 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
                       className="w-5 h-5 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer"
                     />
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                      {t('sidebar.backup.noPassword', { defaultValue: 'Ohne Passwort fortfahren (Unsicher)' })}
+                      {t('sidebar.backup.noPassword')}
                     </span>
                   </label>
 
                   {!noPassword && (
                     <div className="flex flex-col gap-4 animate-in slide-in-from-top-2 duration-300">
                       <div>
-                        <label htmlFor="sidebar-backup-password" className="sr-only">{t('sidebar.backup.enterPasswordLabel', { defaultValue: 'Passwort' })}</label>
+                        <label htmlFor="sidebar-backup-password" className="sr-only">{t('sidebar.backup.enterPasswordLabel')}</label>
                         <input
                           type="password"
                           id="sidebar-backup-password"
-                          placeholder={t('sidebar.backup.enterPasswordLabel', { defaultValue: 'Passwort' })}
+                          placeholder={t('sidebar.backup.enterPasswordLabel')}
                           value={pwd1}
                           onChange={(e) => setPwd1(e.target.value)}
                           className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
@@ -315,11 +315,11 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
                         />
                       </div>
                       <div>
-                        <label htmlFor="sidebar-backup-password-confirm" className="sr-only">{t('sidebar.backup.confirmPasswordLabel', { defaultValue: 'Passwort wiederholen' })}</label>
+                        <label htmlFor="sidebar-backup-password-confirm" className="sr-only">{t('sidebar.backup.confirmPasswordLabel')}</label>
                         <input
                           type="password"
                           id="sidebar-backup-password-confirm"
-                          placeholder={t('sidebar.backup.confirmPasswordLabel', { defaultValue: 'Passwort wiederholen' })}
+                          placeholder={t('sidebar.backup.confirmPasswordLabel')}
                           value={pwd2}
                           onChange={(e) => setPwd2(e.target.value)}
                           className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
@@ -332,10 +332,10 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
                   
                   <div className="flex flex-col w-full gap-2 mt-2">
                     <button type="button" onClick={() => handleBackupConfirm()} className="w-full py-3.5 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
-                      {t('sidebar.backup.startDownload', { defaultValue: 'Download starten' })}
+                      {t('sidebar.backup.startDownload')}
                     </button>
                     <button type="button" onClick={() => setShowBackupModal(false)} className="w-full py-2 text-sm text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">
-                      {t('common.cancel', { defaultValue: 'Abbrechen' })}
+                      {t('common.cancel')}
                     </button>
                   </div>
               </div>

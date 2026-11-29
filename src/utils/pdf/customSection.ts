@@ -6,8 +6,8 @@ export const addCustomSections = (builder: PdfBuilder) => {
     builder.data.customChapters.forEach(chapter => {
       if (chapter.title || chapter.content) {
         builder.addChapterCover(
-          chapter.title ? chapter.title.toUpperCase() : 'WEITERES KAPITEL',
-          'Benutzerdefiniertes Kapitel mit eigenen Informationen.'
+          chapter.title ? chapter.title.toUpperCase() : i18n.t('pdf.customSection.defaultTitle'),
+          i18n.t('pdf.customSection.defaultDesc')
         );
         if (chapter.content) {
           builder.drawMultilineHeading(i18n.t('pdf.customSection.notesTitle'), 18);

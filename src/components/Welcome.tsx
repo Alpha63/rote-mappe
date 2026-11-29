@@ -79,7 +79,7 @@ export function Welcome({ onStart }: WelcomeProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > MAX_BACKUP_SIZE) {
-      addToast(t('welcome.backupError', { defaultValue: 'Die Backup-Datei ist zu groß.' }));
+      addToast(t('welcome.backupTooLarge'));
       e.target.value = '';
       return;
     }
@@ -89,7 +89,9 @@ export function Welcome({ onStart }: WelcomeProps) {
         const zip = new JSZip();
         const loadedZip = await zip.loadAsync(file);
         if (Object.keys(loadedZip.files).length > MAX_ZIP_ENTRIES) {
-          throw new Error('Das ZIP-Archiv enthält zu viele Dateien.');
+          addToast(t('welcome.zipTooManyFiles'));
+          e.target.value = '';
+          return;
         }
         const encFile = loadedZip.file('Notfallakte_Backup.enc');
         const jsonFile = loadedZip.file('Notfallakte_Backup.json');
@@ -110,10 +112,10 @@ export function Welcome({ onStart }: WelcomeProps) {
           e.target.value = '';
           return;
         } else {
-          addToast(t('welcome.backupError', { defaultValue: 'Kein Backup in der ZIP-Datei gefunden.' }));
+          addToast(t('welcome.backupNotFound'));
         }
       } catch {
-        addToast(t('welcome.backupError', { defaultValue: 'Fehler beim Lesen der ZIP-Datei.' }));
+        addToast(t('welcome.zipReadError'));
       }
       e.target.value = '';
       return;
@@ -135,12 +137,12 @@ export function Welcome({ onStart }: WelcomeProps) {
 
   const processFile = async (file: File, password?: string) => {
     if (file.size > MAX_BACKUP_SIZE) {
-      addToast(t('welcome.backupError', { defaultValue: 'Die Backup-Datei ist zu groß.' }));
+      addToast(t('welcome.backupTooLarge'));
       return;
     }
     const reader = new FileReader();
     reader.onerror = () => {
-      addToast(t('welcome.backupError', { defaultValue: 'Fehler beim Lesen des Backups.' }));
+      addToast(t('welcome.readError'));
     };
     reader.onload = async (event) => {
       try {
@@ -157,14 +159,14 @@ export function Welcome({ onStart }: WelcomeProps) {
         try {
           sessionStorage.setItem('notfallakte_data', JSON.stringify(result.data));
         } catch {
-          addToast(t('welcome.storageError', { defaultValue: 'Das Backup ist gültig, konnte aber nicht lokal gespeichert werden.' }));
+          addToast(t('welcome.storageError'));
           return;
         }
         onStart();
       } catch (error) {
         const message = error instanceof BackupFormatError && error.code === 'unsupported'
-          ? t('welcome.unsupportedBackup', { defaultValue: 'Diese Backup-Version wird von dieser App nicht unterstützt.' })
-          : t('welcome.backupError', { defaultValue: 'Fehler beim Laden des Backups. Bitte prüfe das Passwort.' });
+          ? t('welcome.unsupportedBackup')
+          : t('welcome.loadError');
         addToast(message);
       }
     };
@@ -173,7 +175,7 @@ export function Welcome({ onStart }: WelcomeProps) {
 
   const handlePasswordConfirm = async () => {
     if (!password) {
-      setError(t('welcome.enterPassword', { defaultValue: 'Bitte gib das Passwort ein.' }));
+      setError(t('welcome.enterPassword'));
       return;
     }
     setShowPasswordModal(false);
@@ -328,18 +330,18 @@ export function Welcome({ onStart }: WelcomeProps) {
               <div className="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center mb-6">
                 <KeyRound size={32} />
               </div>
-              <h3 id="welcome-decrypt-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-3">{t('welcome.decryptTitle', { defaultValue: 'Backup entschlüsseln' })}</h3>
+              <h3 id="welcome-decrypt-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-3">{t('welcome.decryptTitle')}</h3>
               <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                {t('welcome.enterPasswordDesc', { defaultValue: 'Dieses Backup ist verschlüsselt. Bitte gib das Passwort ein, um die Daten zu laden.' })}
+                {t('welcome.enterPasswordDesc')}
               </p>
 
               <div className="flex flex-col w-full gap-4">
                 <div>
-                  <label htmlFor="welcome-backup-password" className="sr-only">{t('welcome.passwordLabel', { defaultValue: 'Passwort' })}</label>
+                  <label htmlFor="welcome-backup-password" className="sr-only">{t('welcome.passwordLabel')}</label>
                   <input
                     type="password"
                     id="welcome-backup-password"
-                    placeholder={t('welcome.passwordLabel', { defaultValue: 'Passwort' })}
+                    placeholder={t('welcome.passwordLabel')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
@@ -351,10 +353,10 @@ export function Welcome({ onStart }: WelcomeProps) {
                 
                 <div className="flex flex-col w-full gap-2 mt-2">
                   <button type="button" onClick={() => handlePasswordConfirm()} className="w-full py-3.5 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
-                    {t('welcome.decryptBtn', { defaultValue: 'Entschlüsseln' })}
+                    {t('welcome.decryptBtn')}
                   </button>
                   <button type="button" onClick={() => { setShowPasswordModal(false); setPendingFile(null); }} className="w-full py-2 text-sm text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">
-                    {t('common.cancel', { defaultValue: 'Abbrechen' })}
+                    {t('common.cancel')}
                   </button>
                 </div>
               </div>

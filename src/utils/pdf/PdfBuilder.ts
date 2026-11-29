@@ -103,16 +103,7 @@ export class PdfBuilder {
     const titleFont = this.templateName === 'modern' ? this.fontSerif : this.fontBold;
     const titleLines = splitTextToLines(fullTitle, this.PAGE_WIDTH - 120, titleFont, 26);
     
-    // Multi-line description for cover
-    const maxDescWidthChars = 65;
-    const descLines: string[] = [];
-    description.split('\n').forEach(line => {
-      let remaining = line;
-      while (remaining.length > 0) {
-        descLines.push(remaining.substring(0, maxDescWidthChars));
-        remaining = remaining.substring(maxDescWidthChars);
-      }
-    });
+    const descLines = splitTextToLines(description, this.PAGE_WIDTH - 100, this.fontRegular, 14);
 
     const contentHeight = (titleLines.length * 30) + 10 + (descLines.length * 20);
     const rectHeight = Math.max(160, contentHeight + 60);
@@ -160,15 +151,18 @@ export class PdfBuilder {
 
   drawWarning(text: string) {
     if (!this.includeWarnings) return;
-    this.checkPageBreak(this.lineHeight);
-    this.currentPage.drawText(text, {
-      x: 50,
-      y: this.currentY,
-      size: 10,
-      font: this.fontBold,
-      color: this.config.colors.warning,
+    const lines = splitTextToLines(text, this.PAGE_WIDTH - 100, this.fontBold, 10);
+    lines.forEach(line => {
+      this.checkPageBreak(this.lineHeight);
+      this.currentPage.drawText(line, {
+        x: 50,
+        y: this.currentY,
+        size: 10,
+        font: this.fontBold,
+        color: this.config.colors.warning,
+      });
+      this.currentY -= this.lineHeight;
     });
-    this.currentY -= this.lineHeight;
   }
 
   drawMultilineText(text: string, maxWidth = this.PAGE_WIDTH - 100) {
