@@ -12,27 +12,53 @@ export const addLifeEventsSection = (builder: PdfBuilder) => {
     i18n.t('pdf.lifeEvents.coverDesc'),
   );
 
-  const headers = i18n.t('pdf.lifeEvents.headers', { returnObjects: true }) as string[];
+  const headers = i18n.t('pdf.lifeEvents.headers', { returnObjects: true }) as Record<string, string[]>;
   groups.forEach(({ category, events }) => {
     builder.drawLineText(i18n.t(`pdf.lifeEvents.groups.${category}`), true, 14);
     const rows = events.map((event) => {
       const range = [event.fromDate, event.toDate].map(formatDate).filter(Boolean).join(' – ');
-      const details = [
-        event.institution,
-        event.title,
-        event.personName,
+      const address = [
         [event.street, event.houseNumber].filter(Boolean).join(' '),
         [event.zipCode, event.city].filter(Boolean).join(' '),
         event.country,
-        event.notes,
-      ].filter(Boolean).join(', ');
+      ].filter(Boolean).join('\n');
+      const additionalInfo = (...values: string[]) => values.filter(Boolean).join('\n');
 
-      return [
-        range,
-        i18n.t(`pdf.lifeEvents.types.${event.type}`),
-        details,
-      ];
+      switch (category) {
+        case 'family':
+          return [
+            range,
+            i18n.t(`pdf.lifeEvents.types.${event.type}`),
+            event.personName,
+            address,
+            additionalInfo(event.institution, event.title, event.notes),
+          ];
+        case 'education':
+          return [
+            range,
+            event.institution,
+            address,
+            additionalInfo(
+              event.title && `${i18n.t('wizardSteps.lifeEvents.qualification')}: ${event.title}`,
+              event.notes,
+            ),
+          ];
+        case 'career':
+          return [
+            range,
+            event.institution,
+            event.title,
+            address,
+            event.notes,
+          ];
+        case 'residence':
+          return [
+            range,
+            address,
+            additionalInfo(event.institution, event.title, event.personName, event.notes),
+          ];
+      }
     });
-    builder.drawTable(headers, rows);
+    builder.drawTable(headers[category], rows);
   });
 };

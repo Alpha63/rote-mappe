@@ -412,7 +412,12 @@ export const de = {
         lifeEvents: {
           coverTitle: "LEBENSLAUF & LEBENSEREIGNISSE",
           coverDesc: "Chronologische Übersicht wichtiger persönlicher,\nberuflicher und familiärer Lebensstationen.",
-          headers: ["Zeitraum", "Ereignis", "Weitere Angaben"],
+          headers: {
+            family: ["Zeitraum", "Ereignis", "Person", "Adresse", "Weitere Angaben"],
+            education: ["Zeitraum", "Schule / Hochschule", "Adresse", "Weitere Angaben"],
+            career: ["Zeitraum", "Arbeitgeber", "Position", "Adresse", "Weitere Angaben"],
+            residence: ["Zeitraum", "Adresse", "Weitere Angaben"]
+          },
           groups: {
             family: "Persönliches & Familie",
             education: "Schulischer & akademischer Lebenslauf",

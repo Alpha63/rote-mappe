@@ -412,7 +412,12 @@ export const en = {
         lifeEvents: {
           coverTitle: "LIFE HISTORY & EVENTS",
           coverDesc: "Chronological overview of important personal,\nprofessional and family milestones.",
-          headers: ["Period", "Event", "Additional details"],
+          headers: {
+            family: ["Period", "Event", "Person", "Address", "Additional details"],
+            education: ["Period", "School / university", "Address", "Additional details"],
+            career: ["Period", "Employer", "Position", "Address", "Additional details"],
+            residence: ["Period", "Address", "Additional details"]
+          },
           groups: {
             family: "Personal & Family",
             education: "School & Academic History",

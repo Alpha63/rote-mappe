@@ -310,7 +310,7 @@ export class PdfBuilder {
       // Split at spaces and after hyphens/slashes for proper min-width calculation
       const parts = text.split(/\s+|(?<=[-/])/).filter(p => p.length > 0);
       const min = Math.max(...parts.map(w => f.widthOfTextAtSize(w, 10)));
-      const max = f.widthOfTextAtSize(text, 10);
+      const max = Math.max(...text.split('\n').map(line => f.widthOfTextAtSize(line, 10)));
       return { min, max };
     };
 
