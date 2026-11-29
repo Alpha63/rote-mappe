@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **Life history:** A new wizard step after Basics & Contacts records education,
+  career history, residences and family events, including dates, date ranges
+  and addresses. Birth, marriage, divorce and children's birth details are
+  carried over from the existing basic data.
+- **PDF export:** Life events are included in thematic tables and sorted
+  chronologically within each section.
+
+### Changed
+- **Backup compatibility:** Life history entries are included in JSON and
+  encrypted backups. Older backups continue to load with an empty life history.
+
 ## [2.2.0] - 2026-11-12
 
 ### Changed

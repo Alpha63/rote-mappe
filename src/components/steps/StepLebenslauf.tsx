@@ -13,7 +13,7 @@ const categoryConfig: {
   eventTypes: LifeEventType[];
   defaultType: LifeEventType;
 }[] = [
-  { category: 'family', icon: HeartHandshake, eventTypes: ['childDeath', 'spouseDeath', 'otherFamily'], defaultType: 'childDeath' },
+  { category: 'family', icon: HeartHandshake, eventTypes: ['childDeath', 'spouseDeath', 'otherFamily'], defaultType: 'otherFamily' },
   { category: 'education', icon: BookOpen, eventTypes: ['school', 'study'], defaultType: 'school' },
   { category: 'career', icon: Briefcase, eventTypes: ['career'], defaultType: 'career' },
   { category: 'residence', icon: Home, eventTypes: ['residence'], defaultType: 'residence' },

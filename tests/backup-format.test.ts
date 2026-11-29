@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialFormData } from '../src/types';
-import { createBackupEnvelope } from '../src/utils/backupFormat';
+import { createBackupEnvelope, serializeBackup } from '../src/utils/backupFormat';
 import { migrateData } from '../src/utils/migrateData';
 
 describe('backup format compatibility', () => {
@@ -16,6 +16,28 @@ describe('backup format compatibility', () => {
 
   it('defaults the life history for backups created before that section existed', () => {
     expect(migrateData({ firstName: 'Erika' }).lifeEvents).toEqual([]);
+  });
+
+  it('preserves life history entries in backup serialization', () => {
+    const lifeEvents = [{
+      id: 'event-1',
+      category: 'education' as const,
+      type: 'study' as const,
+      fromDate: '2000-09-01',
+      toDate: '2004-06-30',
+      institution: 'Universität Bonn',
+      title: 'Geschichte',
+      personName: '',
+      street: 'Am Hof',
+      houseNumber: '1',
+      zipCode: '53113',
+      city: 'Bonn',
+      country: 'Deutschland',
+      notes: '',
+    }];
+
+    const serialized = serializeBackup({ ...initialFormData, lifeEvents });
+    expect(migrateData(JSON.parse(serialized)).lifeEvents).toEqual(lifeEvents);
   });
 
   it('rejects a future backup version explicitly', () => {

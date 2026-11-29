@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Wizard } from '../src/components/Wizard';
 
@@ -55,6 +55,10 @@ describe('Wizard navigation without animated transitions', () => {
     expect(schoolName).toHaveValue('Gymnasium am Park');
     expect(screen.getByLabelText(/straße|street/i)).toHaveValue('Parkallee');
     expect(screen.getByLabelText(/ort|city/i)).toHaveValue('Bonn');
+
+    const familySection = screen.getByRole('region', { name: /persönliches & familie|personal & family/i });
+    await user.click(within(familySection).getByRole('button', { name: /familiäres ereignis hinzufügen|add family event/i }));
+    expect(within(familySection).getByRole('combobox')).toHaveValue('otherFamily');
   });
 
   it('does not use the removed transition dataset', () => {
