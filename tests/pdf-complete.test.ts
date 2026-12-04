@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../src/i18n';
 import { initialFormData } from '../src/types';
 import { generatePDFBlob } from '../src/utils/pdfGenerator';
@@ -27,7 +28,7 @@ const completeData = {
     allergies: 'Penicillin',
     doctors: [{ id: 'doctor-1', type: 'Hausarzt', name: 'Praxis Beispiel', phone: '+49 30 111111', website: 'https://example.test', address: 'Beispielweg 1, 10115 Berlin' }],
   },
-  bankAccounts: [{ id: 'bank-1', iban: 'DE02120300000000202051', bic: 'BYLADEM1001', bankName: 'Beispielbank', bankAddress: 'Bankweg 1', accountHolder: 'Erika Müller', hasPowerOfAttorney: false, poaFirstName: '', poaLastName: '', poaAddress: '', poaBirthDate: '', poaPhone: '' }],
+  bankAccounts: [{ id: 'bank-1', iban: 'DE02120300000000202051', bic: 'BYLADEM1001', bankName: 'Beispielbank', bankAddress: 'Bankweg 1', accountHolder: 'Erika Müller', powerOfAttorneys: [] }],
   contracts: [{ id: 'contract-1', type: 'Versicherung', provider: 'Beispielversicherung', contractNumber: 'POL-123' }],
   digitalIdentities: [{ id: 'digital-1', type: 'account' as const, title: 'E-Mail', username: 'erika@example.test', password: 'not-a-real-password', url: 'https://example.test' }],
   lifeEvents: [
@@ -71,6 +72,7 @@ const completeData = {
 
 afterEach(async () => {
   await i18n.changeLanguage('de');
+  vi.unstubAllGlobals();
 });
 
 describe('complete PDF export', () => {
@@ -84,5 +86,31 @@ describe('complete PDF export', () => {
         expect(blob.size).toBeGreaterThan(5000);
       }
     }
+  });
+
+  it('adds one bank power-of-attorney form for each authorized person', async () => {
+    const templateBytes = new Uint8Array(readFileSync('public/Konto_und_Depotvollmacht.pdf'));
+    const templatePageCount = (await PDFDocument.load(templateBytes)).getPageCount();
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(templateBytes)));
+
+    const bankAccount = completeData.bankAccounts[0];
+    const withoutPowers = await generatePDFBlob({
+      ...completeData,
+      bankAccounts: [{ ...bankAccount, powerOfAttorneys: [] }],
+    });
+    const withTwoPowers = await generatePDFBlob({
+      ...completeData,
+      bankAccounts: [{
+        ...bankAccount,
+        powerOfAttorneys: [
+          { id: 'poa-1', firstName: 'Anna', lastName: 'Müller', address: 'Beispielweg 1', birthDate: '', phone: '' },
+          { id: 'poa-2', firstName: 'Lukas', lastName: 'Müller', address: 'Beispielweg 2', birthDate: '', phone: '' },
+        ],
+      }],
+    });
+
+    const withoutPowersPdf = await PDFDocument.load(await withoutPowers.arrayBuffer());
+    const withTwoPowersPdf = await PDFDocument.load(await withTwoPowers.arrayBuffer());
+    expect(withTwoPowersPdf.getPageCount() - withoutPowersPdf.getPageCount()).toBe(templatePageCount * 2);
   });
 });

@@ -97,12 +97,24 @@
       "accountHolder": "Max Mustermann",
       "iban": "DE12 3456 7890 1234 5678 90",
       "bic": "MUSBDEFFXXX",
-      "hasPowerOfAttorney": true,
-      "poaFirstName": "Erika",
-      "poaLastName": "Mustermann",
-      "poaAddress": "Musterstraße 123, 12345 Musterstadt",
-      "poaBirthDate": "1982-04-12",
-      "poaPhone": "0152-9876543"
+      "powerOfAttorneys": [
+        {
+          "id": "bank1_poa1",
+          "firstName": "Erika",
+          "lastName": "Mustermann",
+          "address": "Musterstraße 123, 12345 Musterstadt",
+          "birthDate": "1982-04-12",
+          "phone": "0152-9876543"
+        },
+        {
+          "id": "bank1_poa2",
+          "firstName": "Thomas",
+          "lastName": "Müller",
+          "address": "Beispielweg 5, 12345 Musterstadt",
+          "birthDate": "1979-07-22",
+          "phone": "0170-1122334"
+        }
+      ]
     },
     {
       "id": "bank2",
@@ -111,7 +123,7 @@
       "accountHolder": "Max Mustermann",
       "iban": "DE98 7654 3210 9876 5432 10",
       "bic": "SPKDEFFXXX",
-      "hasPowerOfAttorney": false
+      "powerOfAttorneys": []
     }
   ],
   "financeNotes": "Im Tresor (Schlafzimmer) befinden sich noch ca. 500€ Bargeld. Code siehe digitale Identitäten.",

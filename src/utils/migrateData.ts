@@ -1,11 +1,47 @@
 import { FormData, initialFormData } from '../types';
 import { unwrapBackupData } from './backupFormat';
 
+function migrateBankAccount(account: unknown, index: number): FormData['bankAccounts'][number] {
+  if (!account || typeof account !== 'object' || Array.isArray(account)) {
+    return account as FormData['bankAccounts'][number];
+  }
+
+  const normalized = { ...(account as Record<string, unknown>) };
+  if (normalized.powerOfAttorneys === undefined) {
+    const legacyFields = ['poaFirstName', 'poaLastName', 'poaAddress', 'poaBirthDate', 'poaPhone'];
+    const hasLegacyData = normalized.hasPowerOfAttorney === true
+      || legacyFields.some((field) => typeof normalized[field] === 'string' && normalized[field].trim() !== '');
+
+    normalized.powerOfAttorneys = hasLegacyData
+      ? [{
+          id: `${typeof normalized.id === 'string' ? normalized.id : `legacy-bank-${index + 1}`}-poa`,
+          firstName: typeof normalized.poaFirstName === 'string' ? normalized.poaFirstName : '',
+          lastName: typeof normalized.poaLastName === 'string' ? normalized.poaLastName : '',
+          address: typeof normalized.poaAddress === 'string' ? normalized.poaAddress : '',
+          birthDate: typeof normalized.poaBirthDate === 'string' ? normalized.poaBirthDate : '',
+          phone: typeof normalized.poaPhone === 'string' ? normalized.poaPhone : '',
+        }]
+      : [];
+  }
+
+  delete normalized.hasPowerOfAttorney;
+  delete normalized.poaFirstName;
+  delete normalized.poaLastName;
+  delete normalized.poaAddress;
+  delete normalized.poaBirthDate;
+  delete normalized.poaPhone;
+
+  return normalized as unknown as FormData['bankAccounts'][number];
+}
+
 export function migrateData(parsed: unknown): FormData {
   const unwrapped = unwrapBackupData(parsed);
   const source = unwrapped as Partial<FormData> & Record<string, unknown>;
   const merged = { ...initialFormData, ...source };
   merged.lifeEvents = Array.isArray(source.lifeEvents) ? source.lifeEvents as FormData['lifeEvents'] : [];
+  if (Array.isArray(source.bankAccounts)) {
+    merged.bankAccounts = source.bankAccounts.map(migrateBankAccount);
+  }
 
   if (source.employmentStatus !== undefined && !source.employment) {
     merged.employment = {

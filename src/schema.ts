@@ -8,6 +8,15 @@ const contactSchema = z.object({
   email: z.string(),
 });
 
+const bankPowerOfAttorneySchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  address: z.string(),
+  birthDate: z.string(),
+  phone: z.string(),
+});
+
 const bankAccountSchema = z.object({
   id: z.string(),
   iban: z.string(),
@@ -15,12 +24,7 @@ const bankAccountSchema = z.object({
   bankName: z.string(),
   bankAddress: z.string(),
   accountHolder: z.string(),
-  hasPowerOfAttorney: z.boolean(),
-  poaFirstName: z.string().optional(),
-  poaLastName: z.string().optional(),
-  poaAddress: z.string().optional(),
-  poaBirthDate: z.string().optional(),
-  poaPhone: z.string().optional(),
+  powerOfAttorneys: z.array(bankPowerOfAttorneySchema),
 });
 
 const childSchema = z.object({

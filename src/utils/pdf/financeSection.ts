@@ -79,7 +79,7 @@ export const addFinanceSection = async (builder: PdfBuilder) => {
   }
 
   // BMJV Vollmachten (after overview in Finanzen)
-  if (builder.data.bankAccounts && builder.data.bankAccounts.some(a => a.hasPowerOfAttorney)) {
+  if (builder.data.bankAccounts && builder.data.bankAccounts.some(a => a.powerOfAttorneys.length > 0)) {
     try {
       const templateBytes = await fetch('/Konto_und_Depotvollmacht.pdf').then(res => {
         if (!res.ok) throw new Error('BMJV Template not found');
@@ -87,12 +87,10 @@ export const addFinanceSection = async (builder: PdfBuilder) => {
       });
 
       for (const account of builder.data.bankAccounts) {
-        if (account.hasPowerOfAttorney) {
+        for (const poaData of account.powerOfAttorneys) {
           try {
             const templatePdf = await PDFDocument.load(templateBytes);
             const form = templatePdf.getForm();
-            
-            const poaData = account;
 
             const fillField = (name: string, value: string) => {
               try {
@@ -109,10 +107,10 @@ export const addFinanceSection = async (builder: PdfBuilder) => {
             const bankName = `${account.bankName || ''}\n${account.bankAddress || ''}`;
             fillField('Name und Anschrift der BankSparkasse', bankName);
 
-            const bevol = `${poaData.poaFirstName || ''} ${poaData.poaLastName || ''}\n${poaData.poaAddress || ''}`;
+            const bevol = `${poaData.firstName || ''} ${poaData.lastName || ''}\n${poaData.address || ''}`;
             fillField('Name, Vorname', bevol);
-            fillField('Geburtsdatum', formatDate(poaData.poaBirthDate || ''));
-            fillField('TelefonNummer', poaData.poaPhone || '');
+            fillField('Geburtsdatum', formatDate(poaData.birthDate || ''));
+            fillField('TelefonNummer', poaData.phone || '');
 
             form.flatten();
             

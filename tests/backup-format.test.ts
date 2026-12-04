@@ -25,6 +25,50 @@ describe('backup format compatibility', () => {
     expect(migrateData({ ...initialFormData, lastName: 'Musterfrau' }).lastName).toBe('Musterfrau');
   });
 
+  it('migrates legacy single bank powers of attorney and preserves multiple entries', () => {
+    const migrated = migrateData({
+      bankAccounts: [
+        {
+          id: 'bank-1',
+          iban: '',
+          bic: '',
+          bankName: 'Musterbank',
+          bankAddress: '',
+          accountHolder: 'Max Mustermann',
+          hasPowerOfAttorney: true,
+          poaFirstName: 'Erika',
+          poaLastName: 'Mustermann',
+          poaAddress: 'Musterstraße 1',
+          poaBirthDate: '1982-04-12',
+          poaPhone: '01234-56789',
+        },
+        {
+          id: 'bank-2',
+          iban: '',
+          bic: '',
+          bankName: 'Beispielbank',
+          bankAddress: '',
+          accountHolder: 'Max Mustermann',
+          powerOfAttorneys: [
+            { id: 'poa-1', firstName: 'Erika', lastName: 'Mustermann', address: '', birthDate: '', phone: '' },
+            { id: 'poa-2', firstName: 'Lisa', lastName: 'Mustermann', address: '', birthDate: '', phone: '' },
+          ],
+        },
+      ],
+    });
+
+    expect(migrated.bankAccounts[0].powerOfAttorneys).toEqual([{
+      id: 'bank-1-poa',
+      firstName: 'Erika',
+      lastName: 'Mustermann',
+      address: 'Musterstraße 1',
+      birthDate: '1982-04-12',
+      phone: '01234-56789',
+    }]);
+    expect(migrated.bankAccounts[1].powerOfAttorneys).toHaveLength(2);
+    expect(formSchema.shape.bankAccounts.safeParse(migrated.bankAccounts).success).toBe(true);
+  });
+
   it('defaults the life history for backups created before that section existed', () => {
     expect(migrateData({ firstName: 'Erika' }).lifeEvents).toEqual([]);
   });

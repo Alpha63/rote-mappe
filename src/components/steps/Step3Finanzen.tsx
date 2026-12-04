@@ -4,9 +4,166 @@ import { Textarea } from '../../Textarea';
 import { Info, Trash2, Plus, Type, AlertCircle, Copy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FormSchemaType } from '../../schema';
+import { BankPowerOfAttorney } from '../../types';
+
+interface BankAccountCardProps {
+  index: number;
+  onRemove: () => void;
+  firstPowerOfAttorney?: BankPowerOfAttorney;
+}
+
+function BankAccountCard({ index, onRemove, firstPowerOfAttorney }: BankAccountCardProps) {
+  const { register, control, formState: { errors } } = useFormContext<FormSchemaType>();
+  const { t } = useTranslation();
+  const { fields: powerOfAttorneyFields, append, remove } = useFieldArray({
+    control,
+    name: `bankAccounts.${index}.powerOfAttorneys`,
+  });
+
+  const appendPowerOfAttorney = (powerOfAttorney?: BankPowerOfAttorney) => {
+    append(powerOfAttorney
+      ? { ...powerOfAttorney, id: crypto.randomUUID() }
+      : {
+          id: crypto.randomUUID(),
+          firstName: '',
+          lastName: '',
+          address: '',
+          birthDate: '',
+          phone: '',
+        });
+  };
+
+  return (
+    <div className="p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 shadow-sm relative group">
+      <button
+        type="button"
+        aria-label={`${t('wizardSteps.step3.removeAccount')} ${index + 1}`}
+        onClick={onRemove}
+        className="absolute top-4 right-4 text-slate-300 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400"
+      >
+        <Trash2 size={20} />
+      </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+        <div className="md:col-span-2">
+          <Input
+            label={t('wizardSteps.step3.bankName')}
+            {...register(`bankAccounts.${index}.bankName`)}
+            error={errors.bankAccounts?.[index]?.bankName?.message}
+            className="p-2.5"
+          />
+        </div>
+        <div className="md:col-span-2">
+          <Input
+            label={t('wizardSteps.step3.bankAddress')}
+            {...register(`bankAccounts.${index}.bankAddress`)}
+            error={errors.bankAccounts?.[index]?.bankAddress?.message}
+            className="p-2.5"
+          />
+        </div>
+        <div className="md:col-span-2">
+          <Input
+            label={t('wizardSteps.step3.accountHolder')}
+            {...register(`bankAccounts.${index}.accountHolder`)}
+            error={errors.bankAccounts?.[index]?.accountHolder?.message}
+            className="p-2.5"
+          />
+        </div>
+        <Input
+          label={t('wizardSteps.step3.iban')}
+          {...register(`bankAccounts.${index}.iban`)}
+          error={errors.bankAccounts?.[index]?.iban?.message}
+          className="p-2.5 font-mono"
+        />
+        <Input
+          label={t('wizardSteps.step3.bic')}
+          {...register(`bankAccounts.${index}.bic`)}
+          error={errors.bankAccounts?.[index]?.bic?.message}
+          className="p-2.5 font-mono"
+        />
+        <div className="md:col-span-2 mt-2 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-900/50">
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-sm font-medium text-indigo-900 dark:text-indigo-200">
+              {t('wizardSteps.step3.poaDataTitle')}
+            </div>
+            <div className="flex items-center gap-2">
+              {index > 0 && firstPowerOfAttorney && (
+                <button
+                  type="button"
+                  onClick={() => appendPowerOfAttorney(firstPowerOfAttorney)}
+                  className="text-xs flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors shadow-sm"
+                >
+                  <Copy size={14} /> {t('wizardSteps.step3.copyFromFirst')}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => appendPowerOfAttorney()}
+                className="text-xs flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors shadow-sm"
+              >
+                <Plus size={14} /> {t('wizardSteps.step3.addPowerOfAttorney')}
+              </button>
+            </div>
+          </div>
+          {powerOfAttorneyFields.map((powerOfAttorney, powerOfAttorneyIndex) => (
+            <div key={powerOfAttorney.id} className="mt-4 border-t border-indigo-100 dark:border-indigo-900/50 pt-4">
+              <div className="flex items-center justify-between mb-4">
+                <div className="text-xs font-medium text-indigo-800 dark:text-indigo-300">
+                  {t('wizardSteps.step3.powerOfAttorneyNumber', { number: powerOfAttorneyIndex + 1 })}
+                </div>
+                <button
+                  type="button"
+                  aria-label={`${t('wizardSteps.step3.removePowerOfAttorney')} ${powerOfAttorneyIndex + 1}`}
+                  onClick={() => remove(powerOfAttorneyIndex)}
+                  className="text-slate-400 hover:text-red-500 dark:hover:text-red-400"
+                >
+                  <Trash2 size={18} />
+                </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Input
+                  label={t('wizardSteps.step1.firstName')}
+                  {...register(`bankAccounts.${index}.powerOfAttorneys.${powerOfAttorneyIndex}.firstName`)}
+                  error={errors.bankAccounts?.[index]?.powerOfAttorneys?.[powerOfAttorneyIndex]?.firstName?.message}
+                  className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
+                />
+                <Input
+                  label={t('wizardSteps.step1.lastName')}
+                  {...register(`bankAccounts.${index}.powerOfAttorneys.${powerOfAttorneyIndex}.lastName`)}
+                  error={errors.bankAccounts?.[index]?.powerOfAttorneys?.[powerOfAttorneyIndex]?.lastName?.message}
+                  className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
+                />
+                <div className="md:col-span-2">
+                  <Input
+                    label={t('wizardSteps.step3.address')}
+                    {...register(`bankAccounts.${index}.powerOfAttorneys.${powerOfAttorneyIndex}.address`)}
+                    error={errors.bankAccounts?.[index]?.powerOfAttorneys?.[powerOfAttorneyIndex]?.address?.message}
+                    className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
+                  />
+                </div>
+                <Input
+                  label={t('wizardSteps.step1.birthDate')}
+                  type="date"
+                  {...register(`bankAccounts.${index}.powerOfAttorneys.${powerOfAttorneyIndex}.birthDate`)}
+                  error={errors.bankAccounts?.[index]?.powerOfAttorneys?.[powerOfAttorneyIndex]?.birthDate?.message}
+                  className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
+                />
+                <Input
+                  label={t('wizardSteps.step1.phone')}
+                  {...register(`bankAccounts.${index}.powerOfAttorneys.${powerOfAttorneyIndex}.phone`)}
+                  error={errors.bankAccounts?.[index]?.powerOfAttorneys?.[powerOfAttorneyIndex]?.phone?.message}
+                  className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Step3Finanzen() {
-  const { register, control, watch, setValue, getValues, formState: { errors } } = useFormContext<FormSchemaType>();
+  const { register, control, watch, setValue, formState: { errors } } = useFormContext<FormSchemaType>();
   const { t } = useTranslation();
 
   const { fields: bankAccountFields, append: appendBankAccount, remove: removeBankAccount } = useFieldArray({
@@ -59,131 +216,14 @@ export function Step3Finanzen() {
         <section>
           <h3 className="text-lg font-medium text-slate-800 dark:text-slate-200 mb-4 border-b border-slate-100 dark:border-slate-800 pb-2">{t('wizardSteps.step3.accountsTitle')}</h3>
           <div className="space-y-4">
-            {bankAccountFields.map((account, index) => {
-              const hasPoa = watchedBankAccounts?.[index]?.hasPowerOfAttorney;
-              const firstAccountHasPoa = watchedBankAccounts?.[0]?.hasPowerOfAttorney;
-
-              return (
-                <div key={account.id} className="p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 shadow-sm relative group">
-                  <button
-                    type="button"
-                    onClick={() => removeBankAccount(index)}
-                    className="absolute top-4 right-4 text-slate-300 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400"
-                  >
-                    <Trash2 size={20} />
-                  </button>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-                    <div className="md:col-span-2">
-                      <Input
-                        label={t('wizardSteps.step3.bankName')}
-                        {...register(`bankAccounts.${index}.bankName`)}
-                        error={errors.bankAccounts?.[index]?.bankName?.message}
-                        className="p-2.5"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <Input
-                        label={t('wizardSteps.step3.bankAddress')}
-                        {...register(`bankAccounts.${index}.bankAddress`)}
-                        error={errors.bankAccounts?.[index]?.bankAddress?.message}
-                        className="p-2.5"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <Input
-                        label={t('wizardSteps.step3.accountHolder')}
-                        {...register(`bankAccounts.${index}.accountHolder`)}
-                        error={errors.bankAccounts?.[index]?.accountHolder?.message}
-                        className="p-2.5"
-                      />
-                    </div>
-                    <Input
-                      label={t('wizardSteps.step3.iban')}
-                      {...register(`bankAccounts.${index}.iban`)}
-                      error={errors.bankAccounts?.[index]?.iban?.message}
-                      className="p-2.5 font-mono"
-                    />
-                    <Input
-                      label={t('wizardSteps.step3.bic')}
-                      {...register(`bankAccounts.${index}.bic`)}
-                      error={errors.bankAccounts?.[index]?.bic?.message}
-                      className="p-2.5 font-mono"
-                    />
-                    <div className="md:col-span-2 mt-2 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-900/50">
-                      <label className="flex items-center gap-3 cursor-pointer mb-3">
-                        <input
-                          type="checkbox"
-                          {...register(`bankAccounts.${index}.hasPowerOfAttorney`)}
-                          className="w-5 h-5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-600 dark:focus:ring-indigo-400 dark:bg-slate-800"
-                        />
-                        <span className="text-sm font-medium text-indigo-900 dark:text-indigo-200">{t('wizardSteps.step3.createPoa')}</span>
-                      </label>
-
-                      {hasPoa && (
-                        <div className="mt-4 border-t border-indigo-100 dark:border-indigo-900/50 pt-4">
-                          <div className="flex items-center justify-between mb-4">
-                            <div className="text-xs font-medium text-indigo-800 dark:text-indigo-300">{t('wizardSteps.step3.poaDataTitle')}</div>
-                            {index > 0 && firstAccountHasPoa && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const first = getValues('bankAccounts.0');
-                                  if (first) {
-                                    setValue(`bankAccounts.${index}.poaFirstName`, first.poaFirstName || '', { shouldValidate: true, shouldDirty: true });
-                                    setValue(`bankAccounts.${index}.poaLastName`, first.poaLastName || '', { shouldValidate: true, shouldDirty: true });
-                                    setValue(`bankAccounts.${index}.poaAddress`, first.poaAddress || '', { shouldValidate: true, shouldDirty: true });
-                                    setValue(`bankAccounts.${index}.poaBirthDate`, first.poaBirthDate || '', { shouldValidate: true, shouldDirty: true });
-                                    setValue(`bankAccounts.${index}.poaPhone`, first.poaPhone || '', { shouldValidate: true, shouldDirty: true });
-                                  }
-                                }}
-                                className="text-xs flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800/50 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors shadow-sm"
-                              >
-                                <Copy size={14} /> {t('wizardSteps.step3.copyFromFirst')}
-                              </button>
-                            )}
-                          </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Input
-                              label={t('wizardSteps.step1.firstName')}
-                              {...register(`bankAccounts.${index}.poaFirstName`)}
-                              error={errors.bankAccounts?.[index]?.poaFirstName?.message}
-                              className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
-                            />
-                            <Input
-                              label={t('wizardSteps.step1.lastName')}
-                              {...register(`bankAccounts.${index}.poaLastName`)}
-                              error={errors.bankAccounts?.[index]?.poaLastName?.message}
-                              className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
-                            />
-                            <div className="md:col-span-2">
-                              <Input
-                                label={t('wizardSteps.step3.address')}
-                                {...register(`bankAccounts.${index}.poaAddress`)}
-                                error={errors.bankAccounts?.[index]?.poaAddress?.message}
-                                className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
-                              />
-                            </div>
-                            <Input
-                              label={t('wizardSteps.step1.birthDate')}
-                              type="date"
-                              {...register(`bankAccounts.${index}.poaBirthDate`)}
-                              error={errors.bankAccounts?.[index]?.poaBirthDate?.message}
-                              className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
-                            />
-                            <Input
-                              label={t('wizardSteps.step1.phone')}
-                              {...register(`bankAccounts.${index}.poaPhone`)}
-                              error={errors.bankAccounts?.[index]?.poaPhone?.message}
-                              className="p-2.5 bg-white dark:bg-slate-800 !border-indigo-200 dark:!border-indigo-800/50"
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {bankAccountFields.map((account, index) => (
+              <BankAccountCard
+                key={account.id}
+                index={index}
+                onRemove={() => removeBankAccount(index)}
+                firstPowerOfAttorney={watchedBankAccounts?.[0]?.powerOfAttorneys?.[0]}
+              />
+            ))}
             <button
               type="button"
               onClick={() => appendBankAccount({
@@ -193,12 +233,7 @@ export function Step3Finanzen() {
                 bankName: '',
                 bankAddress: '',
                 accountHolder: '',
-                hasPowerOfAttorney: false,
-                poaFirstName: '',
-                poaLastName: '',
-                poaAddress: '',
-                poaBirthDate: '',
-                poaPhone: ''
+                powerOfAttorneys: [],
               })}
               className="w-full py-3 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl text-indigo-600 dark:text-indigo-400 font-medium flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50"
             >

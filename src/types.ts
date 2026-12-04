@@ -8,12 +8,16 @@ export interface BankAccount {
   bankName: string;
   bankAddress: string;
   accountHolder: string;
-  hasPowerOfAttorney: boolean;
-  poaFirstName?: string;
-  poaLastName?: string;
-  poaAddress?: string;
-  poaBirthDate?: string;
-  poaPhone?: string;
+  powerOfAttorneys: BankPowerOfAttorney[];
+}
+
+export interface BankPowerOfAttorney {
+  id: string;
+  firstName: string;
+  lastName: string;
+  address: string;
+  birthDate: string;
+  phone: string;
 }
 
 export interface ScannedDocument {
