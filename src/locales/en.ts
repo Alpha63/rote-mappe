@@ -30,8 +30,6 @@ export const en = {
           github: "View project on GitHub"
         },
         saveState: {
-          saving: "Saving changes locally...",
-          saved: "Changes saved locally.",
           error: "Local saving failed.",
           quota: "Local storage is full.",
           clear: "The local session could not be deleted."

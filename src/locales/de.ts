@@ -30,8 +30,6 @@ export const de = {
           github: "Projekt auf GitHub ansehen"
         },
         saveState: {
-          saving: "Änderungen werden lokal gespeichert...",
-          saved: "Änderungen lokal gespeichert.",
           error: "Lokales Speichern fehlgeschlagen.",
           quota: "Der lokale Speicher ist voll.",
           clear: "Die lokale Sitzung konnte nicht gelöscht werden."

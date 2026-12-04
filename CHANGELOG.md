@@ -11,10 +11,18 @@ All notable changes to this project will be documented in this file.
   carried over from the existing basic data.
 - **PDF export:** Life events are included in thematic tables and sorted
   chronologically within each section.
+- **Bank powers of attorney:** Each bank account or portfolio can have multiple
+  authorized representatives, with a separate official form generated for
+  each person.
 
 ### Changed
 - **Backup compatibility:** Life history entries are included in JSON and
   encrypted backups. Older backups continue to load with an empty life history.
+- **Bank backup compatibility:** Older backups with a single representative per
+  account are migrated to the new multiple-representative format.
+- **Local session handling:** Resetting a session returns to the start page
+  after clearing cached form data. Loading a valid backup clears the previous
+  cached data before saving the imported record.
 
 ## [2.2.0] - 2026-11-12
 

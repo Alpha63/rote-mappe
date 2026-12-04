@@ -202,21 +202,19 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose, onReset }: Side
         </div>
         
         <div className="mt-6 pt-4 border-t border-slate-300/50 dark:border-slate-700/50 text-xs text-slate-600 dark:text-slate-400 leading-relaxed flex flex-col gap-3">
-          <div
-            className={`text-center ${saveState === 'error' ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}`}
-            role={saveState === 'error' ? 'alert' : 'status'}
-            aria-live="polite"
-          >
-            {saveState === 'saving' && t('sidebar.saveState.saving')}
-            {saveState === 'saved' && t('sidebar.saveState.saved')}
-            {saveState === 'error' && (
-              saveError === 'quota'
+          {saveState === 'error' && (
+            <div
+              className="text-center text-red-600 dark:text-red-400"
+              role="alert"
+              aria-live="polite"
+            >
+              {saveError === 'quota'
                 ? t('sidebar.saveState.quota')
                 : saveError === 'clear'
                   ? t('sidebar.saveState.clear')
-                  : t('sidebar.saveState.error')
-            )}
-          </div>
+                  : t('sidebar.saveState.error')}
+            </div>
+          )}
           <button
             type="button"
             onClick={handleBackupClick}
