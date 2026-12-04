@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-04
+
 ### Added
 - **Life history:** A new wizard step after Basics & Contacts records education,
   career history, residences and family events, including dates, date ranges
@@ -23,6 +25,9 @@ All notable changes to this project will be documented in this file.
 - **Local session handling:** Resetting a session returns to the start page
   after clearing cached form data. Loading a valid backup clears the previous
   cached data before saving the imported record.
+- **PDF layout and web addresses:** Life-event, contract and physician tables
+  use more balanced column widths. PDF web addresses omit `http://` or
+  `https://` and the standard `www.` prefix, while retaining subdomains.
 
 ## [2.2.0] - 2026-11-12
 

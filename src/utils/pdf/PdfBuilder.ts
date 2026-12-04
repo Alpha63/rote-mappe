@@ -296,7 +296,10 @@ export class PdfBuilder {
     }
   }
 
-  drawTable(headers: string[], rows: string[][], options?: { noWrapColumns?: number[] }) {
+  drawTable(headers: string[], rows: string[][], options?: {
+    noWrapColumns?: number[];
+    columnFlexWeights?: number[];
+  }) {
     const startX = 50;
     const tableMaxWidth = this.PAGE_WIDTH - 100;
     const colCount = headers.length;
@@ -337,18 +340,26 @@ export class PdfBuilder {
 
     const colWidths = new Array(colCount).fill(0);
     const totalMin = minWidths.reduce((a,b) => a+b, 0);
-    
+    const columnFlexWeights = options?.columnFlexWeights;
+    const hasColumnFlexWeights = columnFlexWeights !== undefined
+      && columnFlexWeights.length === colCount
+      && columnFlexWeights.every(weight => Number.isFinite(weight) && weight > 0);
+
     if (totalMin >= tableMaxWidth) {
       for (let i = 0; i < colCount; i++) {
         colWidths[i] = (minWidths[i] / totalMin) * tableMaxWidth;
       }
     } else {
       const flexibleSpace = tableMaxWidth - totalMin;
-      const flexTotal = maxWidths.reduce((a,b,i) => a + Math.max(0, b - minWidths[i]), 0);
+      const flexTotal = hasColumnFlexWeights && columnFlexWeights
+        ? columnFlexWeights.reduce((sum, weight) => sum + weight, 0)
+        : maxWidths.reduce((a,b,i) => a + Math.max(0, b - minWidths[i]), 0);
       
       if (flexTotal > 0) {
         for (let i = 0; i < colCount; i++) {
-          const flex = Math.max(0, maxWidths[i] - minWidths[i]);
+          const flex = hasColumnFlexWeights && columnFlexWeights
+            ? columnFlexWeights[i]
+            : Math.max(0, maxWidths[i] - minWidths[i]);
           colWidths[i] = minWidths[i] + (flex / flexTotal) * flexibleSpace;
         }
       } else {

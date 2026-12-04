@@ -1,5 +1,6 @@
 import i18n from '../../i18n';
 import { PdfBuilder } from './PdfBuilder';
+import { formatWebAddressForPdf } from './webAddress';
 
 export const addDigitalSection = (builder: PdfBuilder) => {
   builder.addChapterCover(
@@ -20,7 +21,7 @@ export const addDigitalSection = (builder: PdfBuilder) => {
         builder.drawLineText(entry.title || '', true, 12, builder.config.colors.text);
         builder.currentY -= 5;
       } else if (entry.title) {
-        rows.push([entry.title, entry.username || '', entry.password || '', entry.url || '']);
+        rows.push([entry.title, entry.username || '', entry.password || '', formatWebAddressForPdf(entry.url)]);
       }
     });
     if (rows.length > 0) {

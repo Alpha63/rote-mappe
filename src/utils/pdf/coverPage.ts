@@ -3,14 +3,19 @@ import { rgb } from 'pdf-lib';
 import { PdfBuilder } from './PdfBuilder';
 import { splitTextToLines } from './helpers';
 
-export const addCoverPage = (builder: PdfBuilder) => {
-  const coverPage = builder.pdfDoc.addPage([builder.PAGE_WIDTH, builder.PAGE_HEIGHT]);
-  const fullName = `${builder.data.salutation ? builder.data.salutation + ' ' : ''}${builder.data.firstName} ${builder.data.middleName ? builder.data.middleName + ' ' : ''}${builder.data.lastName}`.trim();
+export const getLocalizedDocumentTitle = (title: string | undefined) => {
   const defaultTitles: Record<string, string> = {
     NOTFALLAKTE: i18n.t('pdf.coverPage.title'),
     'EMERGENCY DOSSIER': i18n.t('pdf.coverPage.title')
   };
-  const documentTitle = defaultTitles[builder.data.documentTitle || ''] || builder.data.documentTitle || i18n.t('pdf.coverPage.title');
+  const normalizedTitle = title?.trim().toUpperCase() || '';
+  return defaultTitles[normalizedTitle] || title || i18n.t('pdf.coverPage.title');
+};
+
+export const addCoverPage = (builder: PdfBuilder) => {
+  const coverPage = builder.pdfDoc.addPage([builder.PAGE_WIDTH, builder.PAGE_HEIGHT]);
+  const fullName = `${builder.data.salutation ? builder.data.salutation + ' ' : ''}${builder.data.firstName} ${builder.data.middleName ? builder.data.middleName + ' ' : ''}${builder.data.lastName}`.trim();
+  const documentTitle = getLocalizedDocumentTitle(builder.data.documentTitle);
 
   if (builder.templateName === 'modern') {
     // Elegant frame (Double border)

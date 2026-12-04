@@ -13,6 +13,12 @@ export const addLifeEventsSection = (builder: PdfBuilder) => {
   );
 
   const headers = i18n.t('pdf.lifeEvents.headers', { returnObjects: true }) as Record<string, string[]>;
+  const columnFlexWeights = {
+    family: [0.45, 1, 1.05, 1.5, 1.25],
+    education: [0.45, 1, 1.35, 1.4],
+    career: [0.45, 1, 1, 1.2, 0.9],
+    residence: [0.45, 1.5, 1.05],
+  };
   groups.forEach(({ category, events }) => {
     builder.drawLineText(i18n.t(`pdf.lifeEvents.groups.${category}`), true, 14);
     const rows = events.map((event) => {
@@ -59,6 +65,6 @@ export const addLifeEventsSection = (builder: PdfBuilder) => {
           ];
       }
     });
-    builder.drawTable(headers[category], rows);
+    builder.drawTable(headers[category], rows, { columnFlexWeights: columnFlexWeights[category] });
   });
 };

@@ -3,6 +3,7 @@ import { PDFDocument } from 'pdf-lib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../src/i18n';
 import { initialFormData } from '../src/types';
+import { getLocalizedDocumentTitle } from '../src/utils/pdf/coverPage';
 import { generatePDFBlob } from '../src/utils/pdfGenerator';
 import { templates } from '../src/utils/pdfTemplates';
 
@@ -76,6 +77,12 @@ afterEach(async () => {
 });
 
 describe('complete PDF export', () => {
+  it('localizes the default document title and preserves custom titles', async () => {
+    await i18n.changeLanguage('en');
+    expect(getLocalizedDocumentTitle('Notfallakte')).toBe('EMERGENCY DOSSIER');
+    expect(getLocalizedDocumentTitle('A custom title')).toBe('A custom title');
+  });
+
   it('renders complete data in every template in German and English', async () => {
     for (const language of ['de', 'en']) {
       await i18n.changeLanguage(language);

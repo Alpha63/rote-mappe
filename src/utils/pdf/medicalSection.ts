@@ -1,6 +1,7 @@
 import i18n from '../../i18n';
 import { PdfBuilder } from './PdfBuilder';
 import { formatDate, splitTextToLines } from './helpers';
+import { formatWebAddressForPdf } from './webAddress';
 
 export const addMedicalSection = async (builder: PdfBuilder) => {
   builder.addChapterCover(
@@ -16,8 +17,8 @@ export const addMedicalSection = async (builder: PdfBuilder) => {
     builder.currentY -= 10;
     builder.drawLineText(i18n.t('pdf.medicalSection.doctorsTitle'), true, 11);
     const headers = (i18n.t('pdf.medicalSection.doctorHeaders', { returnObjects: true }) as string[]);
-    const rows = builder.data.medicalData.doctors.map(d => [d.type, d.name, d.phone, d.website, d.address]);
-    builder.drawTable(headers, rows);
+    const rows = builder.data.medicalData.doctors.map(d => [d.type, d.name, d.phone, formatWebAddressForPdf(d.website), d.address]);
+    builder.drawTable(headers, rows, { columnFlexWeights: [0.55, 1.25, 1.45, 0.95, 0.9] });
   }
 
   if (builder.data.medicalData.conditions) {

@@ -18,7 +18,7 @@ export const addKeysSection = (builder: PdfBuilder) => {
     builder.drawLineText(i18n.t('wizardSteps.step8.petsTitle'), true, 12);
     const headers = [i18n.t('wizardSteps.step8.petName'), i18n.t('wizardSteps.step8.petSpecies'), i18n.t('wizardSteps.step8.petCaregiver'), i18n.t('wizardSteps.step8.petVet'), i18n.t('wizardSteps.step8.petChipId')];
     const rows = builder.data.pets.filter(p => p.name || p.species).map(p => [p.name || '', p.species || '', p.caregiver || '', p.vetInfo || '', p.chipId || '']);
-    builder.drawTable(headers, rows);
+    builder.drawTable(headers, rows, { columnFlexWeights: [0.8, 0.8, 1, 1.2, 0.9] });
 
     const petsWithNotes = builder.data.pets.filter(p => p.notes);
     if (petsWithNotes.length > 0) {
