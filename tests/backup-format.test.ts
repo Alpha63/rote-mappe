@@ -1,9 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { formSchema } from '../src/schema';
 import { initialFormData } from '../src/types';
 import { createBackupEnvelope, serializeBackup } from '../src/utils/backupFormat';
 import { migrateData } from '../src/utils/migrateData';
 
 describe('backup format compatibility', () => {
+  it('keeps the demo backup valid and importable', () => {
+    const demoBackup = JSON.parse(
+      readFileSync('Muster_Notfallakte_Dummy_Daten.json', 'utf8'),
+    ) as unknown;
+
+    const validation = formSchema.safeParse(migrateData(demoBackup));
+    expect(validation.success, JSON.stringify(validation.success ? [] : validation.error.issues)).toBe(true);
+  });
+
   it('loads the versioned envelope and preserves its form data', () => {
     const envelope = createBackupEnvelope({ ...initialFormData, firstName: 'Erika' });
 

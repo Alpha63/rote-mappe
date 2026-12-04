@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { useForm, UseFormReturn, FormProvider as RHFProvider, Path, PathValue } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { formSchema, FormSchemaType } from './schema';
@@ -16,7 +16,7 @@ interface FormContextType {
   isDownloading: boolean;
   saveState: 'idle' | 'saving' | 'saved' | 'error';
   saveError: 'quota' | 'unavailable' | 'clear' | null;
-  resetForm: () => Promise<void>;
+  resetForm: () => Promise<boolean>;
   methods: UseFormReturn<FormSchemaType>;
 }
 
@@ -73,6 +73,9 @@ export function FormProvider({ children }: { children: React.ReactNode }) {
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [saveError, setSaveError] = useState<'quota' | 'unavailable' | 'clear' | null>(null);
   const [storageReady, setStorageReady] = useState(false);
+  const [saveScheduleVersion, setSaveScheduleVersion] = useState(0);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const persistencePausedRef = useRef(false);
 
   useEffect(() => {
     setErrors(collectFormErrors(rhfErrors));
@@ -101,9 +104,10 @@ export function FormProvider({ children }: { children: React.ReactNode }) {
   const [isDownloading, setIsDownloading] = useState(false);
 
   useEffect(() => {
-    if (!storageReady) return;
+    if (!storageReady || persistencePausedRef.current) return;
     setSaveState('saving');
     const handler = setTimeout(() => {
+      saveTimerRef.current = null;
       const serialized = JSON.stringify(formData);
       try {
         sessionStorage.setItem('notfallakte_data', serialized);
@@ -124,8 +128,12 @@ export function FormProvider({ children }: { children: React.ReactNode }) {
           setSaveError('unavailable');
         });
     }, 500);
-    return () => clearTimeout(handler);
-  }, [formData, storageReady]);
+    saveTimerRef.current = handler;
+    return () => {
+      clearTimeout(handler);
+      if (saveTimerRef.current === handler) saveTimerRef.current = null;
+    };
+  }, [formData, storageReady, saveScheduleVersion]);
 
   const updateField = <K extends Path<FormSchemaType>>(field: K, value: PathValue<FormSchemaType, K>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -159,16 +167,36 @@ export function FormProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetForm = async () => {
-    methods.reset(initialFormData as FormSchemaType);
+    persistencePausedRef.current = true;
+    if (saveTimerRef.current !== null) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+
+    let clearFailed = false;
     try {
       sessionStorage.removeItem('notfallakte_data');
-      await clearLocalFormState();
-      setSaveError(null);
-      setSaveState('idle');
     } catch {
+      clearFailed = true;
+    }
+    try {
+      await clearLocalFormState();
+    } catch {
+      clearFailed = true;
+    }
+
+    if (clearFailed) {
+      persistencePausedRef.current = false;
+      setSaveScheduleVersion((version) => version + 1);
       setSaveState('error');
       setSaveError('clear');
+      return false;
     }
+
+    methods.reset(initialFormData as FormSchemaType);
+    setSaveError(null);
+    setSaveState('idle');
+    return true;
   };
 
   return (

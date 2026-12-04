@@ -11,9 +11,10 @@ interface SidebarProps {
   setStep: (step: number) => void;
   isOpen: boolean;
   onClose: () => void;
+  onReset?: () => void;
 }
 
-export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps) {
+export function Sidebar({ currentStep, setStep, isOpen, onClose, onReset }: SidebarProps) {
   const { downloadBackup, isDownloading, saveState, saveError, resetForm } = useFormContext();
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [downloadError, setDownloadError] = useState(false);
@@ -85,8 +86,11 @@ export function Sidebar({ currentStep, setStep, isOpen, onClose }: SidebarProps)
 
   const handleResetConfirm = async () => {
     setShowResetModal(false);
-    await resetForm();
-    onClose();
+    const cleared = await resetForm();
+    if (cleared) {
+      onClose();
+      onReset?.();
+    }
   };
 
   const steps = [

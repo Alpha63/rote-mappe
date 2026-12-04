@@ -10,6 +10,7 @@ import { formSchema } from '../schema';
 import { migrateData } from '../utils/migrateData';
 import { BackupFormatError } from '../utils/backupFormat';
 import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap';
+import { clearLocalFormState } from '../utils/localStorage';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -157,6 +158,8 @@ export function Welcome({ onStart }: WelcomeProps) {
           throw new Error('Das Backup enthält keine gültigen Formulardaten.');
         }
         try {
+          await clearLocalFormState();
+          sessionStorage.removeItem('notfallakte_data');
           sessionStorage.setItem('notfallakte_data', JSON.stringify(result.data));
         } catch {
           addToast(t('welcome.storageError'));

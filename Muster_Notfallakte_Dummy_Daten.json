@@ -56,6 +56,7 @@
   "doNotNotifyContacts": [
     {
       "id": "dnn1",
+      "type": "Nicht benachrichtigen",
       "name": "Tante Erna Mustermann",
       "phone": "0160-1234567",
       "email": ""
@@ -164,16 +165,16 @@
       "id": "digi1",
       "type": "account",
       "title": "Haupt-E-Mail (Google)",
-      "username": "max.mustermann@gmail.com",
-      "password": "MusterPassword2024!",
+      "username": "max.mustermann@example.com",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "mail.google.com"
     },
     {
       "id": "digi2",
       "type": "account",
       "title": "Apple ID",
-      "username": "max.mustermann@icloud.com",
-      "password": "ApplePassword123",
+      "username": "max.mustermann@example.com",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "icloud.com"
     },
     {
@@ -188,8 +189,8 @@
       "id": "digi3",
       "type": "account",
       "title": "Telekom (Festnetz & Internet)",
-      "username": "max.mustermann@t-online.de",
-      "password": "TelekomRouter2024",
+      "username": "max.mustermann@example.com",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "telekom.de/kundencenter"
     },
     {
@@ -197,7 +198,7 @@
       "type": "account",
       "title": "FritzBox Router Login",
       "username": "admin",
-      "password": "RouterAdminPass123",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "192.168.178.1"
     },
     {
@@ -212,8 +213,8 @@
       "id": "digi5",
       "type": "account",
       "title": "Netflix",
-      "username": "familie.mustermann@gmail.com",
-      "password": "NetflixFamily!99",
+      "username": "familie.mustermann@example.com",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "netflix.com"
     },
     {
@@ -221,11 +222,11 @@
       "type": "account",
       "title": "Spotify",
       "username": "max.mustermann",
-      "password": "MusicLover1234",
+      "password": "DEMO - kein echtes Passwort hinterlegt",
       "url": "spotify.com"
     }
   ],
-  "devicePINs": "iPhone PIN: 123456\nTresor Schlafzimmer: 4711\n\nWICHTIG: Auf der Netzwerkfestplatte (NAS) liegt ein Keytresor (Keepass-Datei). Bitte die Anleitung zu Keepass beachten. Das Masterpasswort lautet: SommerSonneSonnenschein2024!",
+  "devicePINs": "DEMO: Hier keine echten PINs oder Passwoerter eintragen.",
   "idCard": {
     "id": "idcard",
     "name": "Personalausweis",
@@ -391,6 +392,7 @@
     "emergencyContacts": [
       {
         "id": "em_cont1",
+        "type": "Personalabteilung",
         "name": "Personalabteilung (Frau Schmidt)",
         "phone": "01234-56789-10",
         "email": "hr@muster-gmbh.de"
@@ -417,5 +419,156 @@
     "documentAction": "skip",
     "fileData": null,
     "fileType": null
-  }
+  },
+  "organDonorDocument": {
+    "id": "organdonor",
+    "name": "Organspendeausweis",
+    "documentAction": "placeholder",
+    "fileData": null,
+    "fileType": null
+  },
+  "testamentDocument": {
+    "id": "testament",
+    "name": "Testament",
+    "documentAction": "placeholder",
+    "fileData": null,
+    "fileType": null
+  },
+  "customPowersOfAttorney": [
+    {
+      "id": "vollmacht_demo",
+      "name": "Bankvollmacht",
+      "documentAction": "placeholder",
+      "fileData": null,
+      "fileType": null
+    }
+  ],
+  "otherDocuments": [
+    {
+      "id": "document_demo",
+      "name": "Notfallkontaktliste",
+      "documentAction": "placeholder",
+      "fileData": null,
+      "fileType": null
+    }
+  ],
+  "lifeEvents": [
+    {
+      "id": "life_school",
+      "category": "education",
+      "type": "school",
+      "fromDate": "1986-09-01",
+      "toDate": "1990-06-30",
+      "institution": "Pestalozzi-Grundschule",
+      "title": "Grundschule",
+      "personName": "",
+      "street": "",
+      "houseNumber": "",
+      "zipCode": "",
+      "city": "Musterstadt",
+      "country": "Deutschland",
+      "notes": ""
+    },
+    {
+      "id": "life_study",
+      "category": "education",
+      "type": "study",
+      "fromDate": "1999-10-01",
+      "toDate": "2005-09-30",
+      "institution": "Universitaet Musterstadt",
+      "title": "Informatik",
+      "personName": "",
+      "street": "",
+      "houseNumber": "",
+      "zipCode": "",
+      "city": "Musterstadt",
+      "country": "Deutschland",
+      "notes": "Abschluss: Master of Science"
+    },
+    {
+      "id": "life_career",
+      "category": "career",
+      "type": "career",
+      "fromDate": "2005-10-01",
+      "toDate": "",
+      "institution": "Muster GmbH",
+      "title": "Abteilungsleiter IT",
+      "personName": "",
+      "street": "Gewerbestrasse",
+      "houseNumber": "5",
+      "zipCode": "12345",
+      "city": "Musterstadt",
+      "country": "Deutschland",
+      "notes": "Demo-Berufsstation"
+    },
+    {
+      "id": "life_residence",
+      "category": "residence",
+      "type": "residence",
+      "fromDate": "2010-01-01",
+      "toDate": "",
+      "institution": "",
+      "title": "Wohnsitz",
+      "personName": "",
+      "street": "Musterstrasse",
+      "houseNumber": "123",
+      "zipCode": "12345",
+      "city": "Musterstadt",
+      "country": "Deutschland",
+      "notes": "Fiktive Beispieladresse"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vehicle1",
+      "type": "PKW",
+      "licensePlate": "M-XX 1234",
+      "insurance": "Muster Versicherung, Vertragsnr. DEMO-001",
+      "financing": "Kein laufender Kredit",
+      "documentLocation": "Fiktiver Hinweis: Unterlagen im Dokumentenordner"
+    }
+  ],
+  "automotiveClubs": "Demo-Mitgliedschaft im Automobilclub; Mitgliedsnummer DEMO-123.",
+  "pets": [
+    {
+      "id": "pet1",
+      "name": "Bello",
+      "species": "Hund",
+      "caregiver": "Erika Mustermann",
+      "vetInfo": "Tierarztpraxis Muster, 01234-00000",
+      "chipId": "DEMO-CHIP-0001",
+      "notes": "Fiktive Beispieldaten. Futter steht laut Beispiel in der Speisekammer."
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "subscription1",
+      "provider": "Muster Fitnessstudio",
+      "customerNumber": "DEMO-5544",
+      "cancellationNotice": "Im Todesfall kuendigen."
+    },
+    {
+      "id": "subscription2",
+      "provider": "Muster Streaming",
+      "customerNumber": "DEMO-STREAM-01",
+      "cancellationNotice": "Mitgliedschaft pruefen und gegebenenfalls kuendigen."
+    }
+  ],
+  "digitalLegacySocialMedia": "Demo-Hinweis: Profile bei Bedarf ueber die offiziellen Anbieterprozesse verwalten. Keine Zugangsdaten in dieses Feld schreiben.",
+  "digitalLegacyCloud": "Demo-Hinweis: Cloud-Speicher enthaelt keine echten Daten. Zugriff und Nachlassregelung separat dokumentieren.",
+  "serviceProviders": [
+    {
+      "id": "provider1",
+      "role": "Hausverwaltung",
+      "name": "Muster Hausverwaltung",
+      "contact": "kontakt@example.com"
+    },
+    {
+      "id": "provider2",
+      "role": "Steuerberatung",
+      "name": "Steuerbuero Beispiel",
+      "contact": "01234-00001"
+    }
+  ],
+  "meterNumbers": "Strom: DEMO-EL-001\nGas: DEMO-GAS-001\nWasser: DEMO-WA-001"
 }

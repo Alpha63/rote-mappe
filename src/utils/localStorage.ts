@@ -51,6 +51,9 @@ export async function clearLocalFormState(): Promise<void> {
   await new Promise<void>((resolve, reject) => {
     const request = database.open(DATABASE_NAME, 1);
     request.onerror = () => reject(request.error ?? new Error('IndexedDB konnte nicht geöffnet werden.'));
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore(STORE_NAME);
+    };
     request.onsuccess = () => {
       const transaction = request.result.transaction(STORE_NAME, 'readwrite');
       transaction.onerror = () => reject(transaction.error ?? new Error('IndexedDB konnte nicht gelöscht werden.'));

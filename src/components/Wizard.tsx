@@ -36,15 +36,19 @@ function WizardLoading() {
   );
 }
 
-export function Wizard() {
+interface WizardProps {
+  onReset?: () => void;
+}
+
+export function Wizard({ onReset }: WizardProps) {
   return (
     <FormProvider>
-      <WizardContent />
+      <WizardContent onReset={onReset} />
     </FormProvider>
   );
 }
 
-function WizardContent() {
+function WizardContent({ onReset }: WizardProps) {
   const { t } = useTranslation();
   const [step, setStep] = useState(1);
   const { methods, errors } = useFormContext();
@@ -124,6 +128,7 @@ function WizardContent() {
         setStep={(s) => handleNextClick(s)}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
+        onReset={onReset}
       />
 
       <div className="flex-1 flex flex-col min-w-0">

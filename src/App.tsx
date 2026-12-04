@@ -23,7 +23,7 @@ function App() {
   return (
     <>
       {started ? (
-        <Wizard />
+        <Wizard onReset={() => setStarted(false)} />
       ) : (
         <Welcome onStart={() => setStarted(true)} />
       )}
